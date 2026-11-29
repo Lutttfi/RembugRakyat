@@ -44,7 +44,7 @@ $query_laporan = mysqli_query($connect, "
             <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
         </a>
 
-        <!-- wadah untuk menyusun daftar tombol menu secara menurun ke bawah -->
+        <!-- daftar menu unutk berpindah-pindah halaman -->
         <div class="daftar-menu">
             <a href="beranda.php" class="aktif">
                 <span>Beranda</span>
@@ -98,7 +98,7 @@ $query_laporan = mysqli_query($connect, "
             <div class="kotak-laporan">
                 
             <div class="list-item">
-                <!-- mengambil semua data laporan satu per satu dari database -->
+                <!-- mengambil semua laporan dari database -->
                 <?php while ($row = mysqli_fetch_assoc($query_laporan)) { ?>
                     
                     <div class="item-laporan-lengkap">
@@ -114,7 +114,7 @@ $query_laporan = mysqli_query($connect, "
                                     <?= $row["Created_At"] ?>
                                 </span>
                                 
-                                <!-- Tampilkan isi cerita/keluhan laporannya -->
+                                <!-- menampilkan isi cerita/keluhan laporannya -->
                                 <p class="isi-singkat"><?= $row["Isi_Diskusi"] ?></p>
                             </div>
 

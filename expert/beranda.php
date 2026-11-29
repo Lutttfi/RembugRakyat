@@ -38,10 +38,10 @@ $query_laporan = mysqli_query($connect, "
 </head>
 <body>
 
-<!-- wadah paling luar untuk membungkus seluruh isi halaman (kiri & kanan) -->
+<!-- wadah paling luar untuk membungkus seluruh isi halaman -->
 <div class="bungkus-utama">
 
-    <!-- kotak menu samping sebelah kiri yang posisinya diam/tetap -->
+    <!-- kotak menu samping sebelah kiri -->
     <div class="sidebar">
         <a href="beranda.php" class="logo">
             <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
@@ -91,10 +91,10 @@ $query_laporan = mysqli_query($connect, "
             </div>
         </div>
 
-        <!-- wadah isi konten tengah biar lebarnya rapi dan ada jarak pinggir -->
+        <!-- wadah isi konten tengah -->
         <div class="isi-halaman">
 
-            <!-- kotak khusus judul halaman "Beranda - Expert" dan keterangan -->
+            <!-- kotak judul halaman "Beranda - Expert" dan keterangan -->
             <div class="header-beranda">
                 <h1>Beranda - Expert</h1>
                 <p>Selamat Datang <?php echo htmlspecialchars($nama_expert); ?>! Kelola laporan dan tanggapi aspirasi masyarakat.</p>
@@ -102,14 +102,14 @@ $query_laporan = mysqli_query($connect, "
 
             <!-- kotak putih besar untuk bagian daftar laporan terbaru -->
             <div class="kotak-laporan">
-                <!-- bagian atas kotak laporan (memisahkan judul di kiri & link "Lihat Semua" di kanan) -->
+                <!-- bagian atas kotak laporan -->
                 <div class="kepala-kotak">
                     <h2>Laporan Terbaru</h2>
                 </div>
 
                 <!-- wadah kumpulan baris laporan -->
                 <div class="list-item">
-                    <!-- Ambil semua kiriman laporan client satu per satu dari database -->
+                    <!-- mengambil laporan yang di kirim client di database -->
                     <?php while ($row = mysqli_fetch_assoc($query_laporan)) { ?>
                         
                         <div class="item-laporan-lengkap">
@@ -118,7 +118,7 @@ $query_laporan = mysqli_query($connect, "
                                     <!-- Judul laporan dari client -->
                                     <h3><?= htmlspecialchars($row["Judul_Topik"]) ?></h3>
                                     
-                                    <!-- Info nama client yang melapor, kategori, dan tanggal -->
+                                    <!-- nama client yang melapor, kategori, dan tanggal -->
                                     <span class="tanggal">
                                         Oleh <b><?= htmlspecialchars($row["nama_pelapor"]) ?></b> • 
                                         Kategori: <?= htmlspecialchars($row["Nama_Kategori"]) ?> • 
