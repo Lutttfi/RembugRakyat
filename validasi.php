@@ -132,7 +132,7 @@ if (isset($_POST['buat_topik'])) {
     }
 
     if (!isset($_SESSION['Id_User']) && !isset($_SESSION['id_user'])) {
-        header("Location: ../auth/masuk.php");
+        header("Location: auth/masuk.php");
         exit;
     }
 
@@ -151,7 +151,7 @@ if (isset($_POST['buat_topik'])) {
             'kategori' => $id_kategori,
             'isi'      => $isi
         ];
-        header("Location: diskusi.php");
+        header("Location: client/diskusi.php");
         exit;
     }
 
@@ -165,11 +165,11 @@ if (isset($_POST['buat_topik'])) {
 
     if (mysqli_query($connect, $query_insert)) {
         $_SESSION['pesan_sukses'] = "Topik diskusi baru berhasil diterbitkan!";
-        header("Location: riwayat.php");
+        header("Location: client/riwayat.php");
         exit;
     } else {
         $_SESSION['errors'] = ["database" => "Gagal menyimpan ke database: " . mysqli_error($connect)];
-        header("Location: diskusi.php");
+        header("Location: client/diskusi.php");
         exit;
     }
 }
@@ -183,7 +183,7 @@ if (isset($_POST['update_topik'])) {
     }
 
     if (!isset($_SESSION['Id_User']) && !isset($_SESSION['id_user'])) {
-        header("Location: ../auth/masuk.php");
+        header("Location: auth/masuk.php");
         exit;
     }
 
@@ -198,7 +198,7 @@ if (isset($_POST['update_topik'])) {
 
     if (!empty($errors)) {
         $_SESSION['errors'] = $errors;
-        header("Location: riwayat.php?edit=" . $id_topik);
+        header("Location: client/riwayat.php?edit=" . $id_topik);
         exit;
     }
 
@@ -216,7 +216,7 @@ if (isset($_POST['update_topik'])) {
         $_SESSION['errors'] = ["database" => "Gagal memperbarui topik: " . mysqli_error($connect)];
     }
 
-    header("Location: riwayat.php");
+    header("Location: client/riwayat.php");
     exit;
 }
 

@@ -118,7 +118,7 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
                     </div>
                 <?php endif; ?>
 
-                <form action="validasi.php" method="POST" class="form-body">
+                <form action="../validasi.php" method="POST" class="form-body">
 
                     <!-- JUDUL -->
                     <div class="form-group-row">
