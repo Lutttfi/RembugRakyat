@@ -1,70 +1,95 @@
 <?php
 // Panggil file validasi.php yang berisi koneksi database dan fungsi cek login
 require_once __DIR__ . "/../validasi.php";
+
 // Pastikan user sudah login dan punya role 'expert', lalu ambil datanya
 $user = wajibLogin($connect, "expert");
+
 // Simpan ID dan nama expert yang sedang login
-$id_expert = (int) $user["Id_User"];
+$id_expert   = (int) $user["Id_User"];
 $nama_expert = $user["Username"] ?? $user["username"] ?? "Expert";
+
 // Siapkan variabel penampung pesan error validasi dan ID topik/respon yang bermasalah
-$error_respon = "";
-$error_topik_id = 0;
+$error_respon      = "";
+$error_topik_id    = 0;
 $error_edit_respon = "";
-$error_edit_id = 0;
-// Cek apakah tombol kirim tanggapan baru ditekan
+$error_edit_id     = 0;
+
+// ==================================================
+// 1. PROSES TAMBAH TANGGAPAN BARU OLEH EXPERT
+// ==================================================
 if (isset($_POST["kirim_respon"])) {
     // Ambil ID topik dan isi tanggapan dari form
     $id_topik   = (int) ($_POST["id_topik"] ?? 0);
     $isi_respon = trim($_POST["isi_respon"] ?? "");
-    // Validasi: pastikan isi tanggapan tidak kosong
+
+    // Validasi server-side: pastikan isi tanggapan tidak kosong dan minimal 5 karakter
     if ($isi_respon === "") {
-        $error_respon   = "Gagal mengirim: Isi tanggapan tidak boleh kosong.";
+        $error_respon   = "Gagal mengirim: Isi tanggapan wajib diisi dan tidak boleh kosong.";
+        $error_topik_id = $id_topik;
+    } elseif (strlen($isi_respon) < 5) {
+        $error_respon   = "Gagal mengirim: Isi tanggapan terlalu singkat, minimal 5 karakter.";
         $error_topik_id = $id_topik;
     } elseif ($id_topik > 0) {
         // Simpan tanggapan baru ke tabel respon menggunakan prepared statement
         $stmt_ins = mysqli_prepare($connect, "INSERT INTO respon (Id_User, Id_Topik, Isi_Respon) VALUES (?, ?, ?)");
         mysqli_stmt_bind_param($stmt_ins, "iis", $id_expert, $id_topik, $isi_respon);
         mysqli_stmt_execute($stmt_ins);
+
         // Otomatis ubah status topik menjadi 'Selesai' setelah ditanggapi
         $status_baru = "Selesai";
         $stmt_status = mysqli_prepare($connect, "UPDATE topik SET Status = ? WHERE Id_Topik = ?");
         mysqli_stmt_bind_param($stmt_status, "si", $status_baru, $id_topik);
         mysqli_stmt_execute($stmt_status);
+
         // Arahkan kembali ke halaman diskusi dan fokus langsung ke topik yang baru dibalas
         header("Location: diskusi.php?berhasil=tambah#topik-" . $id_topik);
         exit();
     }
 }
-// Cek apakah tombol simpan edit tanggapan ditekan
+
+// ==================================================
+// 2. PROSES EDIT TANGGAPAN MILIK EXPERT SENDIRI
+// ==================================================
 if (isset($_POST["simpan_edit_respon"])) {
     // Ambil ID respon, ID topik, dan isi tanggapan yang baru
     $id_respon  = (int) ($_POST["id_respon"] ?? 0);
     $id_topik   = (int) ($_POST["id_topik"] ?? 0);
     $isi_respon = trim($_POST["isi_respon"] ?? "");
-    // Validasi: isi tanggapan yang diedit tidak boleh kosong
+
+    // Validasi server-side: isi tanggapan yang diedit tidak boleh kosong dan minimal 5 karakter
     if ($isi_respon === "") {
         $error_edit_respon = "Gagal memperbarui: Isi tanggapan tidak boleh kosong.";
+        $error_edit_id     = $id_respon;
+    } elseif (strlen($isi_respon) < 5) {
+        $error_edit_respon = "Gagal memperbarui: Isi tanggapan minimal 5 karakter.";
         $error_edit_id     = $id_respon;
     } elseif ($id_respon > 0) {
         // Update isi tanggapan di database (dibatasi hanya milik expert yang sedang login)
         $stmt_upd = mysqli_prepare($connect, "UPDATE respon SET Isi_Respon = ? WHERE Id_Respon = ? AND Id_User = ?");
         mysqli_stmt_bind_param($stmt_upd, "sii", $isi_respon, $id_respon, $id_expert);
         mysqli_stmt_execute($stmt_upd);
+
         // Arahkan kembali ke halaman diskusi dengan notifikasi berhasil edit
         header("Location: diskusi.php?berhasil=edit#topik-" . $id_topik);
         exit();
     }
 }
-// Cek apakah tombol hapus tanggapan ditekan
+
+// ==================================================
+// 3. PROSES HAPUS TANGGAPAN MILIK EXPERT SENDIRI
+// ==================================================
 if (isset($_POST["hapus_respon"])) {
     // Ambil ID respon dan ID topik terkait
     $id_respon = (int) ($_POST["id_respon"] ?? 0);
     $id_topik  = (int) ($_POST["id_topik"] ?? 0);
+
     if ($id_respon > 0) {
         // Hapus tanggapan dari database (hanya jika milik expert yang sedang login)
         $stmt_del = mysqli_prepare($connect, "DELETE FROM respon WHERE Id_Respon = ? AND Id_User = ?");
         mysqli_stmt_bind_param($stmt_del, "ii", $id_respon, $id_expert);
         mysqli_stmt_execute($stmt_del);
+
         // Cek apakah masih ada sisa tanggapan lain di topik ini
         if ($id_topik > 0) {
             $stmt_cek = mysqli_prepare($connect, "SELECT COUNT(*) AS total FROM respon WHERE Id_Topik = ?");
@@ -72,6 +97,7 @@ if (isset($_POST["hapus_respon"])) {
             mysqli_stmt_execute($stmt_cek);
             $res_cek  = mysqli_stmt_get_result($stmt_cek);
             $data_cek = mysqli_fetch_assoc($res_cek);
+
             // Kalau tanggapannya sudah habis (0), kembalikan status topik menjadi 'Terbuka'
             if ((int) ($data_cek["total"] ?? 0) === 0) {
                 $status_kembali = "Terbuka";
@@ -80,13 +106,16 @@ if (isset($_POST["hapus_respon"])) {
                 mysqli_stmt_execute($stmt_status);
             }
         }
+
         // Arahkan kembali ke halaman diskusi dengan notifikasi berhasil hapus
         header("Location: diskusi.php?berhasil=hapus#topik-" . $id_topik);
         exit();
     }
 }
+
 // Tentukan ID tanggapan yang sedang diedit (prioritaskan ID dari error validasi jika ada, kalau tidak ambil dari parameter URL ?edit)
 $edit_id = $error_edit_id > 0 ? $error_edit_id : (isset($_GET["edit"]) ? (int) $_GET["edit"] : 0);
+
 // Ambil semua data topik diskusi beserta nama pengirim dan kategorinya, urutkan dari yang terbaru
 $query_topik = mysqli_query($connect, "
     SELECT t.*, u.Username, k.Nama_Kategori 
@@ -106,7 +135,7 @@ $query_topik = mysqli_query($connect, "
 </head>
 <body>
 <div class="layout">
-    <!-- SIDEBAR NAVIGASI -->
+    <!-- SIDEBAR NAVIGASI EXPERT -->
     <aside class="sidebar">
         <a class="logo">
             <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
@@ -130,6 +159,7 @@ $query_topik = mysqli_query($connect, "
             <span>Keluar</span>
         </a>
     </aside>
+
     <!-- KONTEN UTAMA -->
     <main class="main-content">
         <section class="content">
@@ -142,6 +172,7 @@ $query_topik = mysqli_query($connect, "
                     <p>Tinjau laporan dari masyarakat dan berikan tanggapan resmi.</p>
                 </div>
             </div>
+
             <!-- Tampilkan notifikasi hijau sesuai aksi yang berhasil dilakukan (tambah/edit/hapus) -->
             <?php if (isset($_GET['berhasil'])): ?>
                 <?php
@@ -153,6 +184,7 @@ $query_topik = mysqli_query($connect, "
                     <?= $pesan_sukses; ?>
                 </div>
             <?php endif; ?>
+
             <!-- Cek apakah ada topik masuk di database -->
             <?php if ($query_topik && mysqli_num_rows($query_topik) > 0): ?>
                 <!-- Looping setiap topik masuk -->
@@ -161,6 +193,7 @@ $query_topik = mysqli_query($connect, "
                         $id_topik_cur  = (int) $topik['Id_Topik'];
                         $status_cur    = $topik['Status'] ?? 'Terbuka';
                         $sudah_dijawab = ($status_cur === 'Selesai');
+
                         // Ambil semua tanggapan dari seluruh expert untuk topik ini, urutkan dari yang terlama
                         $stmt_resp = mysqli_prepare($connect, "
                             SELECT r.*, u.Username 
@@ -173,6 +206,7 @@ $query_topik = mysqli_query($connect, "
                         mysqli_stmt_execute($stmt_resp);
                         $query_respon = mysqli_stmt_get_result($stmt_resp);
                     ?>
+
                     <!-- Kartu masing-masing topik dengan ID anchor untuk scroll otomatis -->
                     <div id="topik-<?= $id_topik_cur; ?>" class="form-container topic-block">
                         <!-- HEADER TOPIK -->
@@ -192,37 +226,12 @@ $query_topik = mysqli_query($connect, "
                                 <?= $sudah_dijawab ? 'Telah Ditanggapi' : htmlspecialchars($status_cur); ?>
                             </span>
                         </div>
+
                         <!-- ISI DISKUSI -->
                         <p class="topic-text">
                             <?= nl2br(htmlspecialchars($topik['Isi_Diskusi'])); ?>
                         </p>
-                        <!-- Cek apakah topik memiliki file lampiran -->
-                        <?php if (!empty($topik['Lampiran'])): ?>
-                            <?php
-                                $nama_file = $topik['Lampiran'];
-                                // Daftar kemungkinan lokasi folder tempat file lampiran disimpan
-                                $lokasi_cek = [
-                                    "../uploads/" . $nama_file,
-                                    "../client/uploads/" . $nama_file,
-                                    "../assets/uploads/" . $nama_file,
-                                    "../img/" . $nama_file,
-                                    "../images/" . $nama_file
-                                ];
-                                // Cari lokasi file yang benar-benar ada di server
-                                $url_lampiran = "../uploads/" . $nama_file;
-                                foreach ($lokasi_cek as $path) {
-                                    if (file_exists(__DIR__ . "/" . $path)) {
-                                        $url_lampiran = $path;
-                                        break;
-                                    }
-                                }
-                            ?>
-                            <div class="attach-wrap">
-                                <a href="<?= htmlspecialchars($url_lampiran); ?>" target="_blank" class="attach-link">
-                                    Lihat Lampiran (<?= htmlspecialchars($nama_file); ?>)
-                                </a>
-                            </div>
-                        <?php endif; ?>
+
                         <!-- Tampilkan daftar tanggapan jika sudah ada yang membalas -->
                         <?php if ($query_respon && mysqli_num_rows($query_respon) > 0): ?>
                             <div class="respon-box">
@@ -252,6 +261,7 @@ $query_topik = mysqli_query($connect, "
                                                     </span>
                                                 <?php endif; ?>
                                             </span>
+
                                             <!-- Tampilkan tombol Edit & Hapus khusus untuk tanggapan milik sendiri dan tidak sedang diedit -->
                                             <?php if ($milik_sendiri && $edit_id !== $id_resp_cur): ?>
                                                 <div class="flex-center">
@@ -269,23 +279,27 @@ $query_topik = mysqli_query($connect, "
                                                 </div>
                                             <?php endif; ?>
                                         </div>
+
                                         <!-- Jika tanggapan ini sedang dalam mode edit, tampilkan form edit -->
                                         <?php if ($milik_sendiri && $edit_id === $id_resp_cur): ?>
                                             <form method="POST" action="diskusi.php#topik-<?= $id_topik_cur; ?>" class="edit-respon-form">
                                                 <input type="hidden" name="id_respon" value="<?= $id_resp_cur; ?>">
                                                 <input type="hidden" name="id_topik" value="<?= $id_topik_cur; ?>">
+
                                                 <!-- Tampilkan pesan error jika validasi edit gagal -->
                                                 <?php if ($error_edit_respon !== "" && $error_edit_id === $id_resp_cur): ?>
                                                     <div class="alert-error-sm">
                                                         <?= htmlspecialchars($error_edit_respon); ?>
                                                     </div>
                                                 <?php endif; ?>
-                                                <textarea name="isi_respon" rows="3" class="textarea-edit"><?= $error_edit_id === $id_resp_cur ? '' : htmlspecialchars($resp['Isi_Respon']); ?></textarea>
+
+                                                <textarea name="isi_respon" rows="3" class="textarea-edit"><?= $error_edit_id === $id_resp_cur ? htmlspecialchars($_POST['isi_respon'] ?? '') : htmlspecialchars($resp['Isi_Respon']); ?></textarea>
                                                 <div class="row-gap-8">
                                                     <button type="submit" name="simpan_edit_respon" class="btn btn-small">Simpan Perubahan</button>
                                                     <a href="diskusi.php#topik-<?= $id_topik_cur; ?>" class="btn btn-outline-cancel btn-small no-underline">Batal</a>
                                                 </div>
                                             </form>
+
                                         <!-- Jika tidak sedang diedit, tampilkan teks tanggapan seperti biasa -->
                                         <?php else: ?>
                                             <p class="respon-text">
@@ -296,6 +310,7 @@ $query_topik = mysqli_query($connect, "
                                 <?php endwhile; ?>
                             </div>
                         <?php endif; ?>
+
                         <!-- FORM TAMBAH TANGGAPAN BARU -->
                         <form method="POST" action="diskusi.php#topik-<?= $id_topik_cur; ?>" class="form-tanggapan">
                             <input type="hidden" name="id_topik" value="<?= $id_topik_cur; ?>">
@@ -307,7 +322,7 @@ $query_topik = mysqli_query($connect, "
                             <?php endif; ?>
                             <div class="field-group">
                                 <label class="field-label-lg">Tambah Tanggapan:</label>
-                                <textarea name="isi_respon" rows="3" class="textarea-new" placeholder="Tulis tanggapan atau masukan Anda untuk topik ini..."></textarea>
+                                <textarea name="isi_respon" rows="3" class="textarea-new" placeholder="Tulis tanggapan atau masukan Anda untuk topik ini..."><?= ($error_topik_id === $id_topik_cur) ? htmlspecialchars($_POST['isi_respon'] ?? '') : ''; ?></textarea>
                             </div>
                             <div class="row-end">
                                 <button type="submit" name="kirim_respon" class="btn">Kirim Tanggapan</button>
@@ -315,6 +330,7 @@ $query_topik = mysqli_query($connect, "
                         </form>
                     </div>
                 <?php endwhile; ?>
+
             <!-- Jika belum ada laporan masuk sama sekali -->
             <?php else: ?>
                 <div class="form-container empty-card-lg">

@@ -1,11 +1,14 @@
 <?php
 // Panggil file validasi.php yang berisi koneksi database dan fungsi cek login
 require_once __DIR__ . "/../validasi.php";
+
 // Pastikan user sudah login dan punya role 'expert', lalu ambil datanya
 $user = wajibLogin($connect, "expert");
+
 // Simpan ID dan nama expert yang sedang login
-$id_expert = (int) $user["Id_User"];
+$id_expert   = (int) $user["Id_User"];
 $nama_expert = $user["Username"] ?? $user["username"] ?? "Expert";
+
 // Ambil daftar topik unik (DISTINCT) yang pernah ditanggapi oleh expert yang sedang login
 $stmt_topik = mysqli_prepare($connect, "
     SELECT DISTINCT 
@@ -33,7 +36,7 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
 </head>
 <body>
 <div class="layout">
-    <!-- SIDEBAR NAVIGASI -->
+    <!-- SIDEBAR NAVIGASI EXPERT -->
     <aside class="sidebar">
         <a class="logo">
            <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
@@ -57,6 +60,7 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
             <span>Keluar</span>
         </a>
     </aside>
+
     <!-- KONTEN UTAMA -->
     <main class="main-content">
         <section class="content">
@@ -65,6 +69,7 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
                 <h2>Riwayat Tanggapan Saya</h2>
                 <a href="diskusi.php" class="btn no-underline">Lihat Laporan Masuk</a>
             </div>
+
             <div class="topic-list">
                 <!-- Cek apakah expert sudah pernah menanggapi minimal 1 topik -->
                 <?php if ($query_topik && mysqli_num_rows($query_topik) > 0) : ?>
@@ -84,6 +89,7 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
                         mysqli_stmt_execute($stmt_respon);
                         $query_respon = mysqli_stmt_get_result($stmt_respon);
                         ?>
+
                         <!-- KARTU TOPIK RIWAYAT -->
                         <div class="topic-card">
                             <div class="topic-top">
@@ -95,33 +101,7 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
                                 Pelapor: <strong><?= htmlspecialchars($topik['Nama_Pelapor'] ?? 'Masyarakat'); ?></strong> &middot; <?= date('d M Y H:i', strtotime($topik['Created_At'])); ?>
                             </div>
                             <p class="topic-content"><?= nl2br(htmlspecialchars($topik['Isi_Diskusi'])); ?></p>
-                            <!-- Cek apakah topik memiliki lampiran file -->
-                            <?php if (!empty($topik['Lampiran'])) : ?>
-                                <?php
-                                $nama_file = $topik['Lampiran'];
-                                // Daftar folder yang mungkin menyimpan file lampiran
-                                $lokasi_cek = [
-                                    "../uploads/" . $nama_file,
-                                    "../client/uploads/" . $nama_file,
-                                    "../assets/uploads/" . $nama_file,
-                                    "../img/" . $nama_file,
-                                    "../images/" . $nama_file
-                                ];
-                                // Deteksi lokasi file lampiran yang valid di server
-                                $url_lampiran = "../uploads/" . $nama_file;
-                                foreach ($lokasi_cek as $path) {
-                                    if (file_exists(__DIR__ . "/" . $path)) {
-                                        $url_lampiran = $path;
-                                        break;
-                                    }
-                                }
-                                ?>
-                                <div class="attach-wrap">
-                                    <a href="<?= htmlspecialchars($url_lampiran); ?>" target="_blank" class="attach-link">
-                                        Lihat Lampiran (<?= htmlspecialchars($nama_file); ?>)
-                                    </a>
-                                </div>
-                            <?php endif; ?>
+
                             <!-- AREA TANGGAPAN EXPERT -->
                             <div class="response-area">
                                 <h4>Tanggapan Anda</h4>
@@ -142,6 +122,7 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
                             </div>
                         </div>
                     <?php endwhile; ?>
+
                 <!-- Jika expert belum pernah menanggapi laporan sama sekali -->
                 <?php else : ?>
                     <div class="topic-card empty-card">
