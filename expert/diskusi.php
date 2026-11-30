@@ -136,8 +136,8 @@ $query_topik = mysqli_query($connect, "
         <header class="topbar">
             <div class="topbar-title"></div>
 
-            <div class="profile" style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 14px; font-weight: 600;">
+            <div class="profile flex-center">
+                <span class="profile-name">
                     <?= htmlspecialchars($nama_expert); ?>
                 </span>
                 <a href="profil.php" class="avatar" title="Lihat Profil">
@@ -147,7 +147,7 @@ $query_topik = mysqli_query($connect, "
         </header>
         <section class="content">
             <!-- HEADER HALAMAN -->
-            <div class="form-header" style="margin-bottom: 20px;">
+            <div class="form-header mb-20">
                 <div class="header-icon">
                 </div>
                 <div class="header-text">
@@ -162,7 +162,7 @@ $query_topik = mysqli_query($connect, "
                     if ($_GET['berhasil'] === 'edit')  $pesan_sukses = "Tanggapan berhasil diperbarui.";
                     if ($_GET['berhasil'] === 'hapus') $pesan_sukses = "Tanggapan berhasil dihapus.";
                 ?>
-                <div style="background-color: #dcfce7; border-left: 4px solid #22c55e; color: #15803d; padding: 12px 16px; margin-bottom: 20px; border-radius: 6px; font-size: 14px;">
+                <div class="alert-success">
                     <?= $pesan_sukses; ?>
                 </div>
             <?php endif; ?>
@@ -187,28 +187,26 @@ $query_topik = mysqli_query($connect, "
                         $query_respon = mysqli_stmt_get_result($stmt_resp);
                     ?>
                     <!-- Kartu masing-masing topik dengan ID anchor untuk scroll otomatis -->
-                    <div id="topik-<?= $id_topik_cur; ?>" class="form-container" style="margin-bottom: 24px;">
+                    <div id="topik-<?= $id_topik_cur; ?>" class="form-container topic-block">
                         <!-- HEADER TOPIK -->
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+                        <div class="topic-head">
                             <div>
-                                <span style="font-size: 12px; color: #64748b;">
+                                <span class="meta-small">
                                     Oleh: <b><?= htmlspecialchars($topik['Username'] ?? 'Anonim'); ?></b> &bull;
                                     Kategori: <b><?= htmlspecialchars($topik['Nama_Kategori'] ?? '-'); ?></b> &bull;
                                     Dibuat: <?= date('d M Y, H:i', strtotime($topik['Created_At'])); ?>
                                 </span>
-                                <h3 style="margin: 6px 0 0 0; font-size: 18px;">
+                                <h3 class="topic-title">
                                     <?= htmlspecialchars($topik['Judul_Topik']); ?>
                                 </h3>
                             </div>
                             <!-- Badge status topik: hijau jika 'Selesai', biru jika masih 'Terbuka' -->
-                            <span style="padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap;
-                                background: <?= $sudah_dijawab ? '#dcfce7' : '#e0f2fe'; ?>;
-                                color: <?= $sudah_dijawab ? '#15803d' : '#0369a1'; ?>;">
+                            <span class="badge-status <?= $sudah_dijawab ? 'badge-selesai' : 'badge-terbuka'; ?>">
                                 <?= $sudah_dijawab ? 'Telah Ditanggapi' : htmlspecialchars($status_cur); ?>
                             </span>
                         </div>
                         <!-- ISI DISKUSI -->
-                        <p style="color: #334155; font-size: 14px; line-height: 1.6; margin-bottom: 14px;">
+                        <p class="topic-text">
                             <?= nl2br(htmlspecialchars($topik['Isi_Diskusi'])); ?>
                         </p>
                         <!-- Cek apakah topik memiliki file lampiran -->
@@ -232,16 +230,16 @@ $query_topik = mysqli_query($connect, "
                                     }
                                 }
                             ?>
-                            <div style="margin-bottom: 16px;">
-                                <a href="<?= htmlspecialchars($url_lampiran); ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #2563eb; text-decoration: none; background: #eff6ff; padding: 6px 12px; border-radius: 6px;">
+                            <div class="attach-wrap">
+                                <a href="<?= htmlspecialchars($url_lampiran); ?>" target="_blank" class="attach-link">
                                     Lihat Lampiran (<?= htmlspecialchars($nama_file); ?>)
                                 </a>
                             </div>
                         <?php endif; ?>
                         <!-- Tampilkan daftar tanggapan jika sudah ada yang membalas -->
                         <?php if ($query_respon && mysqli_num_rows($query_respon) > 0): ?>
-                            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
-                                <strong style="display: block; font-size: 13px; color: #0f172a; margin-bottom: 12px;">
+                            <div class="respon-box">
+                                <strong class="respon-box-title">
                                     Tanggapan Expert (<?= mysqli_num_rows($query_respon); ?>):
                                 </strong>
                                 <!-- Looping setiap tanggapan yang ada -->
@@ -253,31 +251,31 @@ $query_topik = mysqli_query($connect, "
                                         // Cek apakah tanggapan pernah diedit (Updated_At berbeda dengan Created_At)
                                         $sudah_diedit  = (!empty($resp['Updated_At']) && $resp['Updated_At'] !== $resp['Created_At']);
                                     ?>
-                                    <div style="border-left: 3px solid <?= $milik_sendiri ? '#2563eb' : '#94a3b8'; ?>; padding-left: 12px; margin-bottom: 14px;">
-                                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-                                            <span style="font-size: 12px; color: #64748b;">
+                                    <div class="respon-item <?= $milik_sendiri ? 'respon-milik' : 'respon-lain'; ?>">
+                                        <div class="respon-head">
+                                            <span class="meta-small">
                                                 <b><?= htmlspecialchars($resp['Username'] ?? 'Expert'); ?></b>
                                                 <!-- Tampilkan lencana 'Anda' jika tanggapan milik sendiri -->
-                                                <?= $milik_sendiri ? '<span style="background:#dbeafe; color:#1d4ed8; padding:1px 6px; border-radius:4px; font-size:11px; margin-left:4px;">Anda</span>' : ''; ?>
+                                                <?= $milik_sendiri ? '<span class="badge-anda">Anda</span>' : ''; ?>
                                                 &bull; <?= date('d M Y, H:i', strtotime($resp['Created_At'])); ?>
                                                 <!-- Tampilkan keterangan waktu edit jika tanggapan pernah diperbarui -->
                                                 <?php if ($sudah_diedit): ?>
-                                                    <span style="font-style: italic; color: #94a3b8;">
+                                                    <span class="edited-note">
                                                         (Diedit: <?= date('d M Y, H:i', strtotime($resp['Updated_At'])); ?>)
                                                     </span>
                                                 <?php endif; ?>
                                             </span>
                                             <!-- Tampilkan tombol Edit & Hapus khusus untuk tanggapan milik sendiri dan tidak sedang diedit -->
                                             <?php if ($milik_sendiri && $edit_id !== $id_resp_cur): ?>
-                                                <div style="display: flex; align-items: center; gap: 10px;">
-                                                    <a href="diskusi.php?edit=<?= $id_resp_cur; ?>#topik-<?= $id_topik_cur; ?>" style="font-size: 12px; color: #2563eb; text-decoration: none;">
+                                                <div class="flex-center">
+                                                    <a href="diskusi.php?edit=<?= $id_resp_cur; ?>#topik-<?= $id_topik_cur; ?>" class="link-small">
                                                         Edit
                                                     </a>
                                                     <!-- Form hapus tanggapan menggunakan metode POST -->
-                                                    <form method="POST" action="diskusi.php" style="margin: 0; display: inline;">
+                                                    <form method="POST" action="diskusi.php" class="form-inline">
                                                         <input type="hidden" name="id_respon" value="<?= $id_resp_cur; ?>">
                                                         <input type="hidden" name="id_topik" value="<?= $id_topik_cur; ?>">
-                                                        <button type="submit" name="hapus_respon" style="background: none; border: none; padding: 0; font-size: 12px; color: #dc2626; cursor: pointer; font-family: inherit;">
+                                                        <button type="submit" name="hapus_respon" class="btn-link-danger">
                                                             Hapus
                                                         </button>
                                                     </form>
@@ -286,24 +284,24 @@ $query_topik = mysqli_query($connect, "
                                         </div>
                                         <!-- Jika tanggapan ini sedang dalam mode edit, tampilkan form edit -->
                                         <?php if ($milik_sendiri && $edit_id === $id_resp_cur): ?>
-                                            <form method="POST" action="diskusi.php#topik-<?= $id_topik_cur; ?>" style="margin-top: 8px;">
+                                            <form method="POST" action="diskusi.php#topik-<?= $id_topik_cur; ?>" class="edit-respon-form">
                                                 <input type="hidden" name="id_respon" value="<?= $id_resp_cur; ?>">
                                                 <input type="hidden" name="id_topik" value="<?= $id_topik_cur; ?>">
                                                 <!-- Tampilkan pesan error jika validasi edit gagal -->
                                                 <?php if ($error_edit_respon !== "" && $error_edit_id === $id_resp_cur): ?>
-                                                    <div style="background-color: #fee2e2; border-left: 4px solid #ef4444; color: #b91c1c; padding: 8px 12px; margin-bottom: 8px; border-radius: 4px; font-size: 13px;">
+                                                    <div class="alert-error-sm">
                                                         <?= htmlspecialchars($error_edit_respon); ?>
                                                     </div>
                                                 <?php endif; ?>
-                                                <textarea name="isi_respon" rows="3" style="width: 100%; padding: 8px; border: 1px solid #93c5fd; border-radius: 6px; font-family: inherit; margin-bottom: 8px;"><?= $error_edit_id === $id_resp_cur ? '' : htmlspecialchars($resp['Isi_Respon']); ?></textarea>
-                                                <div style="display: flex; gap: 8px;">
-                                                    <button type="submit" name="simpan_edit_respon" class="btn" style="padding: 6px 14px; font-size: 13px;">Simpan Perubahan</button>
-                                                    <a href="diskusi.php#topik-<?= $id_topik_cur; ?>" class="btn btn-outline-cancel" style="padding: 6px 14px; font-size: 13px; text-decoration: none;">Batal</a>
+                                                <textarea name="isi_respon" rows="3" class="textarea-edit"><?= $error_edit_id === $id_resp_cur ? '' : htmlspecialchars($resp['Isi_Respon']); ?></textarea>
+                                                <div class="row-gap-8">
+                                                    <button type="submit" name="simpan_edit_respon" class="btn btn-small">Simpan Perubahan</button>
+                                                    <a href="diskusi.php#topik-<?= $id_topik_cur; ?>" class="btn btn-outline-cancel btn-small no-underline">Batal</a>
                                                 </div>
                                             </form>
                                         <!-- Jika tidak sedang diedit, tampilkan teks tanggapan seperti biasa -->
                                         <?php else: ?>
-                                            <p style="margin: 6px 0 0 0; font-size: 13.5px; color: #1e293b; line-height: 1.5;">
+                                            <p class="respon-text">
                                                 <?= nl2br(htmlspecialchars($resp['Isi_Respon'])); ?>
                                             </p>
                                         <?php endif; ?>
@@ -312,19 +310,19 @@ $query_topik = mysqli_query($connect, "
                             </div>
                         <?php endif; ?>
                         <!-- FORM TAMBAH TANGGAPAN BARU -->
-                        <form method="POST" action="diskusi.php#topik-<?= $id_topik_cur; ?>" style="border-top: 1px solid #e2e8f0; padding-top: 14px;">
+                        <form method="POST" action="diskusi.php#topik-<?= $id_topik_cur; ?>" class="form-tanggapan">
                             <input type="hidden" name="id_topik" value="<?= $id_topik_cur; ?>">
                             <!-- Tampilkan pesan error jika pengiriman tanggapan gagal -->
                             <?php if ($error_respon !== "" && $error_topik_id === $id_topik_cur): ?>
-                                <div style="background-color: #fee2e2; border-left: 4px solid #ef4444; color: #b91c1c; padding: 10px 14px; margin-bottom: 10px; border-radius: 6px; font-size: 13px;">
+                                <div class="alert-error-md">
                                     <?= htmlspecialchars($error_respon); ?>
                                 </div>
                             <?php endif; ?>
-                            <div style="margin-bottom: 10px;">
-                                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Tambah Tanggapan:</label>
-                                <textarea name="isi_respon" rows="3" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit;" placeholder="Tulis tanggapan atau masukan Anda untuk topik ini..."></textarea>
+                            <div class="field-group">
+                                <label class="field-label-lg">Tambah Tanggapan:</label>
+                                <textarea name="isi_respon" rows="3" class="textarea-new" placeholder="Tulis tanggapan atau masukan Anda untuk topik ini..."></textarea>
                             </div>
-                            <div style="display: flex; justify-content: flex-end;">
+                            <div class="row-end">
                                 <button type="submit" name="kirim_respon" class="btn">Kirim Tanggapan</button>
                             </div>
                         </form>
@@ -332,8 +330,8 @@ $query_topik = mysqli_query($connect, "
                 <?php endwhile; ?>
             <!-- Jika belum ada laporan masuk sama sekali -->
             <?php else: ?>
-                <div class="form-container" style="text-align: center; padding: 40px;">
-                    <p style="color: #64748b;">Belum ada topik diskusi atau laporan yang masuk.</p>
+                <div class="form-container empty-card-lg">
+                    <p class="text-muted">Belum ada topik diskusi atau laporan yang masuk.</p>
                 </div>
             <?php endif; ?>
         </section>

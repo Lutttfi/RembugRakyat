@@ -85,9 +85,9 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
                    <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
                 </a> -->
             </div>
-            <div class="profile" style="display: flex; align-items: center; gap: 10px;">
+            <div class="profile flex-center">
                 <!-- Tampilkan nama user dengan htmlspecialchars untuk mencegah XSS -->
-                <span style="font-size: 14px; font-weight: 600;">
+                <span class="profile-name">
                     <?= htmlspecialchars($nama_tampil); ?>
                 </span>
                 <!-- Ambil huruf pertama dari nama user untuk dijadikan inisial avatar -->
@@ -109,7 +109,7 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
                 </div>
                 <!-- Cek apakah ada pesan error dari database -->
                 <?php if (!empty($errors['database'])) : ?>
-                    <div style="background-color: #fee2e2; border-left: 4px solid #ef4444; color: #b91c1c; padding: 12px 16px; margin-bottom: 20px; border-radius: 6px; font-size: 14px;">
+                    <div class="alert-error">
                         <?= htmlspecialchars($errors['database']); ?>
                     </div>
                 <?php endif; ?>
@@ -117,13 +117,13 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
                 <form action="../validasi.php" method="POST" class="form-body">
                     <!-- JUDUL -->
                     <div class="form-group-row">
-                        <label class="form-label" for="judul">Judul Topik <span style="color: #ef4444;">*</span></label>
+                        <label class="form-label" for="judul">Judul Topik <span class="text-wajib">*</span></label>
                         <div class="form-input">
                             <!-- Otomatis terisi input lama jika ada, border merah jika error -->
-                            <input type="text" id="judul" name="judul" placeholder="Tulis topik atau pertanyaan yang ingin dibahas..." value="<?= htmlspecialchars($old_data['judul'] ?? ''); ?>" style="<?= !empty($errors['judul']) ? 'border-color: #ef4444;' : ''; ?>">
+                            <input type="text" id="judul" name="judul" placeholder="Tulis topik atau pertanyaan yang ingin dibahas..." value="<?= htmlspecialchars($old_data['judul'] ?? ''); ?>" class="<?= !empty($errors['judul']) ? 'input-error' : ''; ?>">
                             <!-- Tampilkan pesan error jika validasi judul gagal -->
                             <?php if (!empty($errors['judul'])) : ?>
-                                <small style="color: #ef4444; display: block; margin-top: 5px; font-size: 13px;">
+                                <small class="error-text">
                                     <?= htmlspecialchars($errors['judul']); ?>
                                 </small>
                             <?php endif; ?>
@@ -131,9 +131,9 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
                     </div>
                     <!-- KATEGORI -->
                     <div class="form-group-row">
-                        <label class="form-label" for="kategori">Kategori <span style="color: #ef4444;">*</span></label>
+                        <label class="form-label" for="kategori">Kategori <span class="text-wajib">*</span></label>
                         <div class="form-input">
-                            <select id="kategori" name="kategori" style="<?= !empty($errors['kategori']) ? 'border-color: #ef4444;' : ''; ?>">
+                            <select id="kategori" name="kategori" class="<?= !empty($errors['kategori']) ? 'input-error' : ''; ?>">
                                 <option value="">Pilih kategori diskusi...</option>
                                 <!-- Looping data kategori dari database untuk dijadikan opsi dropdown -->
                                 <?php while ($row = mysqli_fetch_assoc($query_kategori)) : ?>
@@ -145,7 +145,7 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
                             </select>
                             <!-- Tampilkan pesan error jika kategori belum dipilih -->
                             <?php if (!empty($errors['kategori'])) : ?>
-                                <small style="color: #ef4444; display: block; margin-top: 5px; font-size: 13px;">
+                                <small class="error-text">
                                     <?= htmlspecialchars($errors['kategori']); ?>
                                 </small>
                             <?php endif; ?>
@@ -153,13 +153,13 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
                     </div>
                     <!-- ISI DISKUSI -->
                     <div class="form-group-row">
-                        <label class="form-label" for="isi">Isi Diskusi <span style="color: #ef4444;">*</span></label>
+                        <label class="form-label" for="isi">Isi Diskusi <span class="text-wajib">*</span></label>
                         <div class="form-input">
                             <!-- Tetap menyimpan ketikan lama jika submit gagal -->
-                            <textarea id="isi" name="isi" placeholder="Uraikan topik pembahasan, latar belakang, atau pertanyaan Anda secara jelas..." style="<?= !empty($errors['isi']) ? 'border-color: #ef4444;' : ''; ?>"><?= htmlspecialchars($old_data['isi'] ?? ''); ?></textarea>
+                            <textarea id="isi" name="isi" placeholder="Uraikan topik pembahasan, latar belakang, atau pertanyaan Anda secara jelas..." class="<?= !empty($errors['isi']) ? 'input-error' : ''; ?>"><?= htmlspecialchars($old_data['isi'] ?? ''); ?></textarea>
                             <!-- Tampilkan pesan error jika isi diskusi bermasalah -->
                             <?php if (!empty($errors['isi'])) : ?>
-                                <small style="color: #ef4444; display: block; margin-top: 5px; font-size: 13px;">
+                                <small class="error-text">
                                     <?= htmlspecialchars($errors['isi']); ?>
                                 </small>
                             <?php endif; ?>

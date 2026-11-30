@@ -57,7 +57,6 @@ $query_topik = mysqli_query($connect, "
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rembug Rakyat - Riwayat Diskusi</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -69,17 +68,17 @@ $query_topik = mysqli_query($connect, "
         </a>
         <nav class="menu">
             <a href="beranda.php">
-                <i class="fa-solid fa-house"></i> <span>Beranda</span>
+                <span>Beranda</span>
             </a>
             <a href="diskusi.php">
-                <i class="fa-solid fa-comments"></i> <span>Laporan</span>
+                <span>Laporan</span>
             </a>
             <!-- Diberi class 'active' untuk menandai halaman yang sedang dibuka -->
             <a href="riwayat.php" class="active">
-                <i class="fa-solid fa-clock-rotate-left"></i> <span>Riwayat Laporan</span>
+                <span>Riwayat Laporan</span>
             </a>
             <a href="profil.php">
-                <i class="fa-solid fa-user-gear"></i> <span>Profil Saya</span>
+                <span>Profil Saya</span>
             </a>
         </nav>
         <a href="../auth/logout.php" class="logout">
@@ -95,8 +94,8 @@ $query_topik = mysqli_query($connect, "
                     <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
                 </a>
             </div>
-            <div class="profile" style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 14px; font-weight: 600;">
+            <div class="profile flex-center">
+                <span class="profile-name">
                     <?= htmlspecialchars($nama_tampil); ?>
                 </span>
                 <a href="profil.php" class="avatar" title="Lihat Profil">
@@ -107,20 +106,20 @@ $query_topik = mysqli_query($connect, "
         <section class="content">
             <!-- Tampilkan alert hijau jika ada pesan sukses -->
             <?php if (!empty($pesan_sukses)) : ?>
-                <div style="background-color: #dcfce7; border-left: 4px solid #16a34a; color: #166534; padding: 12px 16px; margin-bottom: 20px; border-radius: 6px; font-size: 14px;">
+                <div class="alert-success">
                     <?= htmlspecialchars($pesan_sukses); ?>
                 </div>
             <?php endif; ?>
             <!-- Tampilkan alert merah jika ada error database -->
             <?php if (!empty($errors['database'])) : ?>
-                <div style="background-color: #fee2e2; border-left: 4px solid #ef4444; color: #b91c1c; padding: 12px 16px; margin-bottom: 20px; border-radius: 6px; font-size: 14px;">
+                <div class="alert-error">
                     <?= htmlspecialchars($errors['database']); ?>
                 </div>
             <?php endif; ?>
             <!-- HEADER & TOMBOL BUAT TOPIK BARU -->
-            <div class="discussion-heading" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div class="discussion-heading heading-bar">
                 <h2>Riwayat Laporan & Diskusi Saya</h2>
-                <a href="diskusi.php" class="btn" style="text-decoration: none;">+ Buat Topik Baru</a>
+                <a href="diskusi.php" class="btn no-underline">+ Buat Topik Baru</a>
             </div>
             <div class="topic-list">
                 <!-- Cek apakah user memiliki riwayat topik -->
@@ -147,15 +146,15 @@ $query_topik = mysqli_query($connect, "
                         <div class="topic-card">
                             <div class="topic-top">
                                 <span class="topic-category"><?= htmlspecialchars($topik['Nama_Kategori'] ?? 'Umum'); ?></span>
-                                <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="flex-center">
                                     <!-- Jika sudah ditanggapi, tampilkan status selesai -->
                                     <?php if ($sudah_ditanggapi) : ?>
                                         <span class="topic-status sudah-ditanggapi">Sudah Ditanggapi</span>
                                     <!-- Jika belum ditanggapi, tampilkan status menunggu dan tombol Edit -->
                                     <?php else : ?>
                                         <span class="topic-status menunggu-tanggapan">Menunggu Tanggapan</span>
-                                        <a href="riwayat.php?edit=<?= $id_topik; ?>" style="font-size: 13px; color: #2563eb; text-decoration: underline;">
-                                            <i class="fa-solid fa-pen-to-square"></i> Edit Laporan
+                                        <a href="riwayat.php?edit=<?= $id_topik; ?>" class="link-edit">
+                                            Edit Laporan
                                         </a>
                                     <?php endif; ?>
                                 </div>
@@ -163,21 +162,21 @@ $query_topik = mysqli_query($connect, "
                             <!-- Jika user sedang mengedit topik ini dan statusnya belum ditanggapi, tampilkan form edit -->
                             <?php if ($edit_id == $id_topik && !$sudah_ditanggapi) : ?>
                                 <!-- FORM EDIT LAPORAN CLIENT -->
-                                <form action="validasi.php" method="POST" style="margin-top: 15px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                                <form action="validasi.php" method="POST" class="edit-form">
                                     <!-- Input tersembunyi untuk mengirim ID topik yang diedit -->
                                     <input type="hidden" name="id_topik" value="<?= $id_topik; ?>">
-                                    <div style="margin-bottom: 10px;">
-                                        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Judul Laporan / Topik</label>
-                                        <input type="text" name="judul" value="<?= htmlspecialchars($topik['Judul_Topik']); ?>" style="width: 100%; padding: 8px; border: 1px solid <?= !empty($errors['judul']) ? '#ef4444' : '#cbd5e1'; ?>; border-radius: 6px;">
+                                    <div class="field-group">
+                                        <label class="field-label">Judul Laporan / Topik</label>
+                                        <input type="text" name="judul" value="<?= htmlspecialchars($topik['Judul_Topik']); ?>" class="input-edit <?= !empty($errors['judul']) ? 'input-error' : ''; ?>">
                                         <?php if (!empty($errors['judul'])) : ?>
-                                            <small style="color: #ef4444; display: block; margin-top: 4px; font-size: 12px;">
+                                            <small class="error-text-sm">
                                                 <?= htmlspecialchars($errors['judul']); ?>
                                             </small>
                                         <?php endif; ?>
                                     </div>
-                                    <div style="margin-bottom: 10px;">
-                                        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Kategori</label>
-                                        <select name="kategori" style="width: 100%; padding: 8px; border: 1px solid <?= !empty($errors['kategori']) ? '#ef4444' : '#cbd5e1'; ?>; border-radius: 6px;">
+                                    <div class="field-group">
+                                        <label class="field-label">Kategori</label>
+                                        <select name="kategori" class="input-edit <?= !empty($errors['kategori']) ? 'input-error' : ''; ?>">
                                             <!-- Looping array kategori untuk opsi pilihan -->
                                             <?php foreach ($daftar_kategori as $kat) : ?>
                                                 <option value="<?= $kat['Id_Kategori']; ?>" <?= ($topik['Id_Kategori'] == $kat['Id_Kategori']) ? 'selected' : ''; ?>>
@@ -186,23 +185,23 @@ $query_topik = mysqli_query($connect, "
                                             <?php endforeach; ?>
                                         </select>
                                         <?php if (!empty($errors['kategori'])) : ?>
-                                            <small style="color: #ef4444; display: block; margin-top: 4px; font-size: 12px;">
+                                            <small class="error-text-sm">
                                                 <?= htmlspecialchars($errors['kategori']); ?>
                                             </small>
                                         <?php endif; ?>
                                     </div>
-                                    <div style="margin-bottom: 10px;">
-                                        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px;">Isi Laporan / Diskusi</label>
-                                        <textarea name="isi" rows="4" style="width: 100%; padding: 8px; border: 1px solid <?= !empty($errors['isi']) ? '#ef4444' : '#cbd5e1'; ?>; border-radius: 6px;"><?= htmlspecialchars($topik['Isi_Diskusi']); ?></textarea>
+                                    <div class="field-group">
+                                        <label class="field-label">Isi Laporan / Diskusi</label>
+                                        <textarea name="isi" rows="4" class="input-edit <?= !empty($errors['isi']) ? 'input-error' : ''; ?>"><?= htmlspecialchars($topik['Isi_Diskusi']); ?></textarea>
                                         <?php if (!empty($errors['isi'])) : ?>
-                                            <small style="color: #ef4444; display: block; margin-top: 4px; font-size: 12px;">
+                                            <small class="error-text-sm">
                                                 <?= htmlspecialchars($errors['isi']); ?>
                                             </small>
                                         <?php endif; ?>
                                     </div>
-                                    <div style="display: flex; gap: 10px;">
+                                    <div class="row-gap-10">
                                         <button type="submit" name="update_topik" class="btn">Simpan Perubahan</button>
-                                        <a href="riwayat.php" class="btn btn-outline-cancel" style="text-decoration: none;">Batal</a>
+                                        <a href="riwayat.php" class="btn btn-outline-cancel no-underline">Batal</a>
                                     </div>
                                 </form>
                             <!-- Jika tidak sedang mode edit, tampilkan detail topik seperti biasa -->
@@ -223,7 +222,7 @@ $query_topik = mysqli_query($connect, "
                                     <?php while ($respon = mysqli_fetch_assoc($query_respon)) : ?>
                                         <div class="response-card">
                                             <div class="expert-name">
-                                                <span class="expert-avatar"><i class="fa-solid fa-user-shield"></i></span>
+                                                <span class="expert-avatar"><?= strtoupper(substr(htmlspecialchars($respon["Nama_Expert"] ?? "E"), 0, 1)); ?></span>
                                                 <strong><?= htmlspecialchars($respon['Nama_Expert'] ?? 'Expert'); ?></strong>
                                                 <span class="expert-label">Expert</span>
                                             </div>
@@ -234,8 +233,8 @@ $query_topik = mysqli_query($connect, "
                                             <?php endif; ?>
                                         </div>
                                     <?php endwhile; ?>
-                                    <p style="font-size: 13px; color: #64748b; margin-top: 10px;">
-                                        Topik ini telah ditanggapi dan ditutup. Punya pembahasan lain? <a href="diskusi.php" style="color: #2563eb; font-weight: 600;">Buat Topik Baru</a>.
+                                    <p class="note-muted">
+                                        Topik ini telah ditanggapi dan ditutup. Punya pembahasan lain? <a href="diskusi.php" class="link-strong">Buat Topik Baru</a>.
                                     </p>
                                 <!-- Jika belum ada tanggapan sama sekali -->
                                 <?php else : ?>
@@ -246,9 +245,9 @@ $query_topik = mysqli_query($connect, "
                     <?php endwhile; ?>
                 <!-- Jika user belum pernah membuat topik sama sekali -->
                 <?php else : ?>
-                    <div class="topic-card" style="text-align: center; padding: 30px;">
+                    <div class="topic-card empty-card">
                         <p>Anda belum pernah membuat topik diskusi.</p>
-                        <a href="diskusi.php" class="btn" style="display: inline-block; margin-top: 10px; text-decoration: none;">Mulai Topik Pertama</a>
+                        <a href="diskusi.php" class="btn btn-inline">Mulai Topik Pertama</a>
                     </div>
                 <?php endif; ?>
             </div>
@@ -256,4 +255,4 @@ $query_topik = mysqli_query($connect, "
     </main>
 </div>
 </body>
-</html> 
+</html>

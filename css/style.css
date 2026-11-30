@@ -875,3 +875,178 @@ textarea {
     font-size: 14px;
     margin-top: 12px;
 }
+
+/* ==========================================================
+   KELAS TAMBAHAN
+   Pengganti atribut style="" yang sebelumnya ditulis langsung
+   di file PHP, supaya seluruh CSS berada di file eksternal.
+   ========================================================== */
+
+/* ---------- Topbar ---------- */
+.flex-center { display: flex; align-items: center; gap: 10px; }
+.profile-name { font-size: 14px; font-weight: 600; }
+
+/* ---------- Kotak pesan (alert) ---------- */
+.alert-error,
+.alert-success {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.alert-error { background-color: #fee2e2; border-left: 4px solid #ef4444; color: #b91c1c; }
+.alert-success { background-color: #dcfce7; border-left: 4px solid #16a34a; color: #166534; }
+.alert-error-md {
+    background-color: #fee2e2; border-left: 4px solid #ef4444; color: #b91c1c;
+    padding: 10px 14px; margin-bottom: 10px; border-radius: 6px; font-size: 13px;
+}
+.alert-error-sm {
+    background-color: #fee2e2; border-left: 4px solid #ef4444; color: #b91c1c;
+    padding: 8px 12px; margin-bottom: 8px; border-radius: 4px; font-size: 13px;
+}
+
+/* ---------- Pesan error pada form ---------- */
+.text-wajib { color: #ef4444; }
+.error-text { color: #ef4444; display: block; margin-top: 5px; font-size: 13px; }
+.error-text-sm { color: #ef4444; display: block; margin-top: 4px; font-size: 12px; }
+/* Border merah pada input yang gagal validasi */
+.input-error { border-color: #ef4444 !important; }
+
+/* ---------- Utilitas umum ---------- */
+.no-underline { text-decoration: none; }
+.mb-20 { margin-bottom: 20px; }
+.text-muted { color: #64748b; }
+.row-gap-10 { display: flex; gap: 10px; }
+.row-gap-8 { display: flex; gap: 8px; }
+.row-end { display: flex; justify-content: flex-end; }
+.heading-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.btn-inline { display: inline-block; margin-top: 10px; text-decoration: none; }
+.btn-small { padding: 6px 14px; font-size: 13px; }
+.empty-card { text-align: center; padding: 30px; }
+.empty-card-lg { text-align: center; padding: 40px; }
+.note-muted { font-size: 13px; color: #64748b; margin-top: 10px; }
+.link-strong { color: #2563eb; font-weight: 600; }
+.link-edit { font-size: 13px; color: #2563eb; text-decoration: underline; }
+.link-small { font-size: 12px; color: #2563eb; text-decoration: none; }
+
+/* ---------- Form edit laporan (client) ---------- */
+.edit-form {
+    margin-top: 15px;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+}
+.field-group { margin-bottom: 10px; }
+.field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.field-label-lg { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.input-edit {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+/* ---------- Halaman diskusi expert ---------- */
+.topic-block { margin-bottom: 24px; }
+.topic-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.meta-small { font-size: 12px; color: #64748b; }
+.topic-title { margin: 6px 0 0 0; font-size: 18px; }
+.topic-text { color: #334155; font-size: 14px; line-height: 1.6; margin-bottom: 14px; }
+
+/* Lencana status topik */
+.badge-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.badge-selesai { background: #dcfce7; color: #15803d; }
+.badge-terbuka { background: #e0f2fe; color: #0369a1; }
+
+/* Lampiran */
+.attach-wrap { margin-bottom: 16px; }
+.attach-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #2563eb;
+    text-decoration: none;
+    background: #eff6ff;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+/* Daftar tanggapan */
+.respon-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+.respon-box-title { display: block; font-size: 13px; color: #0f172a; margin-bottom: 12px; }
+.respon-item { padding-left: 12px; margin-bottom: 14px; }
+.respon-milik { border-left: 3px solid #2563eb; }
+.respon-lain { border-left: 3px solid #94a3b8; }
+.respon-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.respon-text { margin: 6px 0 0 0; font-size: 13.5px; color: #1e293b; line-height: 1.5; }
+.edited-note { font-style: italic; color: #94a3b8; }
+.badge-anda {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-left: 4px;
+}
+
+/* Tombol Hapus bergaya teks */
+.form-inline { margin: 0; display: inline; }
+.btn-link-danger {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 12px;
+    color: #dc2626;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Form edit & tambah tanggapan */
+.edit-respon-form { margin-top: 8px; }
+.textarea-edit {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    font-family: inherit;
+    margin-bottom: 8px;
+}
+.form-tanggapan { border-top: 1px solid #e2e8f0; padding-top: 14px; }
+.textarea-new {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+}

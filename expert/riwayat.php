@@ -63,8 +63,8 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
         <header class="topbar">
             <div class="topbar-title"></div>
 
-            <div class="profile" style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 14px; font-weight: 600;">
+            <div class="profile flex-center">
+                <span class="profile-name">
                     <?= htmlspecialchars($nama_expert); ?>
                 </span>
                 <a href="profil.php" class="avatar" title="Lihat Profil">
@@ -74,9 +74,9 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
         </header>
         <section class="content">
             <!-- HEADER HALAMAN & TOMBOL NAVIGASI -->
-            <div class="discussion-heading" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div class="discussion-heading heading-bar">
                 <h2>Riwayat Tanggapan Saya</h2>
-                <a href="diskusi.php" class="btn" style="text-decoration: none;">Lihat Laporan Masuk</a>
+                <a href="diskusi.php" class="btn no-underline">Lihat Laporan Masuk</a>
             </div>
             <div class="topic-list">
                 <!-- Cek apakah expert sudah pernah menanggapi minimal 1 topik -->
@@ -129,8 +129,8 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
                                     }
                                 }
                                 ?>
-                                <div style="margin-bottom: 16px;">
-                                    <a href="<?= htmlspecialchars($url_lampiran); ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #2563eb; text-decoration: none; background: #eff6ff; padding: 6px 12px; border-radius: 6px;">
+                                <div class="attach-wrap">
+                                    <a href="<?= htmlspecialchars($url_lampiran); ?>" target="_blank" class="attach-link">
                                         Lihat Lampiran (<?= htmlspecialchars($nama_file); ?>)
                                     </a>
                                 </div>
@@ -157,9 +157,9 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
                     <?php endwhile; ?>
                 <!-- Jika expert belum pernah menanggapi laporan sama sekali -->
                 <?php else : ?>
-                    <div class="topic-card" style="text-align: center; padding: 30px;">
+                    <div class="topic-card empty-card">
                         <p>Anda belum pernah memberikan tanggapan pada laporan masyarakat.</p>
-                        <a href="diskusi.php" class="btn" style="display: inline-block; margin-top: 10px; text-decoration: none;">Tanggapi Laporan Sekarang</a>
+                        <a href="diskusi.php" class="btn btn-inline">Tanggapi Laporan Sekarang</a>
                     </div>
                 <?php endif; ?>
             </div>
