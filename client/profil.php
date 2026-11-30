@@ -124,7 +124,7 @@ $berhasil_password = ($_GET["berhasil"] ?? "") === "password";
                     </div>
 
                     <div class="info-group">
-                        <label>No HP</label>
+                        <label>Nomor Telepon</label>
                         <p>
                             <?= htmlspecialchars($user["nomor"]); ?>
                         </p>

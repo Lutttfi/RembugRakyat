@@ -45,7 +45,7 @@ function valEmail(&$errors, $field)
     return $errors;
 }
 
-#VALIDASI FORM ASSWORD INPUTAN WAJIB, HANYA ALFANUMERIK, MINIMAL 8 KARAKTER
+# VALIDASI FORM PASSWORD INPUTAN WAJIB, HARUS ADA HURUF BESAR, HURUF KECIL, ANGKA, DAN MINIMAL 8 KARAKTER
 function valPassword(&$errors, $field)
 {
     $pattern = "/^[a-zA-Z0-9]+$/";
@@ -54,6 +54,12 @@ function valPassword(&$errors, $field)
         $errors["password"] = "Password tidak boleh kosong";
     } else if (!preg_match($pattern, $field)) {
         $errors["password"] = "Password hanya boleh berisi huruf dan angka";
+    } else if (!preg_match("/[A-Z]/", $field)) {
+        $errors["password"] = "Password harus memiliki minimal 1 huruf besar";
+    } else if (!preg_match("/[a-z]/", $field)) {
+        $errors["password"] = "Password harus memiliki minimal 1 huruf kecil";
+    } else if (!preg_match("/[0-9]/", $field)) {
+        $errors["password"] = "Password harus memiliki minimal 1 angka";
     } else if (strlen($field) < 8) {
         $errors["password"] = "Password minimal 8 karakter";
     }

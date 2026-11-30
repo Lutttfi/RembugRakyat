@@ -95,7 +95,7 @@ if (isset($_POST["ubah_profil"])) {
         <?php endif; ?>
         <form method="POST" action="edit_profil.php">
             <div class="form-group">
-                <label>Username</label>
+                <label>Username:</label>
                 <input
                     type="text"
                     name="username"
@@ -104,7 +104,7 @@ if (isset($_POST["ubah_profil"])) {
                 >
             </div>
             <div class="form-group">
-                <label>Email</label>
+                <label>Email:</label>
                 <input
                     type="email"
                     name="email"
@@ -113,7 +113,7 @@ if (isset($_POST["ubah_profil"])) {
                 >
             </div>
             <div class="form-group">
-                <label>No HP</label>
+                <label>Nomor Telepon:</label>
                 <input
                     type="text"
                     name="nomor"

@@ -122,6 +122,13 @@ $berhasil_password = ($_GET["berhasil"] ?? "") === "password";
                     </div>
 
                     <div class="info-group">
+                        <label>Nomor Telepon</label>
+                        <p>
+                            <?= htmlspecialchars($user["nomor"]); ?>
+                        </p>
+                    </div>
+
+                    <div class="info-group">
                         <label>Role</label>
                         <p>
                             <?= htmlspecialchars(ucfirst($user["role"])); ?>

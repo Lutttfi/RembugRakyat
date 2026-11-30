@@ -56,7 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
     <!-- Navbar -->
     <header class="navbar">
-        <a href="#beranda" class="logo"><span class="logo-icon">R</span> Rembug<b>Rakyat</b></a>
+        <a class="logo"><span class="logo-icon">R</span> Rembug<b>Rakyat</b></a>
     </header>
     <!-- CONTENT -->
     <content class="register">

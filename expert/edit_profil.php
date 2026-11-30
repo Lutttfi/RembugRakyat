@@ -8,6 +8,7 @@ $error = "";
 $form = [
     "username" => $user["username"],
     "email" => $user["email"],
+    "nomor" => $user["nomor"]
 ];
 
 // Proses simpan: kalau berhasil langsung kembali ke profil.php
@@ -86,7 +87,7 @@ if (isset($_POST["ubah_profil"])) {
         <?php endif; ?>
         <form method="POST" action="edit_profil.php">
             <div class="form-group">
-                <label>Username</label>
+                <label>Username:</label>
                 <input
                     type="text"
                     name="username"
@@ -95,11 +96,20 @@ if (isset($_POST["ubah_profil"])) {
                 >
             </div>
             <div class="form-group">
-                <label>Email</label>
+                <label>Email:</label>
                 <input
                     type="email"
                     name="email"
                     value="<?= htmlspecialchars($form["email"]); ?>"
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label>Nomor Telepon:</label>
+                <input
+                    type="text"
+                    name="nomor"
+                    value="<?= htmlspecialchars($form["nomor"]); ?>"
                     required
                 >
             </div>

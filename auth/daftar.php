@@ -54,13 +54,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // Jika tidak ada error, simpan data
     if (empty($errors)) {
-    $sql = "INSERT INTO user (username, email, password, nomor, role)
-            VALUES (?, ?, SHA2(?, 0), ?, ?)";
-    $stmt = $connect->prepare($sql);
-    $stmt->bind_param("sssss", $username, $email, $password, $nomor, $role);
-        if ($stmt->execute()) {
-        header("Location: masuk.php");
-        exit();
+        $sql = "INSERT INTO user (username, email, password, nomor, role)
+                VALUES (?, ?, SHA2(?, 0), ?, ?)";
+        $stmt = $connect->prepare($sql);
+        $stmt->bind_param("sssss", $username, $email, $password, $nomor, $role);
+            if ($stmt->execute()) {
+            header("Location: masuk.php");
+            exit();
     }
     }
 }
@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
      <!-- Navbar -->
     <header class="navbar">
-        <a href="#beranda" class="logo"><span class="logo-icon">R</span> Rembug<b>Rakyat</b></a>
+        <a class="logo"><span class="logo-icon">R</span> Rembug<b>Rakyat</b></a>
     </header>
     <!-- CONTENT -->
     <content class="register">
