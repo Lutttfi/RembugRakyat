@@ -36,10 +36,10 @@ if ($role !== 'client') {
 $nama_tampil = $data_user['Username'] ?? $data_user['username'] ?? 'Pengguna';
 
 // Ambil pesan sukses atau error dari session (hasil proses sebelumnya)
-$pesan_sukses =$_SESSION['pesan_sukses'] ?? '';
-$errors       =$_SESSION['errors'] ?? [];
+$pesan_sukses = $_SESSION['pesan_sukses'] ?? '';
+$errors       = $_SESSION['errors'] ?? [];
 // Hapus pesan dari session agar tidak muncul berulang saat di-refresh
-unset($_SESSION['pesan_sukses'],$_SESSION['errors']);
+unset($_SESSION['pesan_sukses'], $_SESSION['errors']);
 
 // Ambil ID topik dari parameter URL (?edit=ID) jika user menekan tombol edit, ubah ke integer
 $edit_id = isset($_GET['edit']) ? (int)$_GET['edit'] : 0;
@@ -48,7 +48,7 @@ $edit_id = isset($_GET['edit']) ? (int)$_GET['edit'] : 0;
 $daftar_kategori = [];
 $q_kat = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kategori ASC");
 while ($k = mysqli_fetch_assoc($q_kat)) {
-    $daftar_kategori[] =$k;
+    $daftar_kategori[] = $k;
 }
 
 // Ambil semua topik milik user ini, gabungkan dengan tabel kategori dan user, urutkan dari yang terbaru
@@ -126,7 +126,7 @@ $query_topik = mysqli_query($connect, "
                     <?php while ($topik = mysqli_fetch_assoc($query_topik)) : ?>
                         <?php
                         // Simpan ID topik saat ini
-                        $id_topik =$topik['Id_Topik'];
+                        $id_topik = $topik['Id_Topik'];
                         // Ambil daftar tanggapan dari Expert untuk topik ini
                         $query_respon = mysqli_query($connect, "
                             SELECT r.*, u.Username AS Nama_Expert 
@@ -136,9 +136,9 @@ $query_topik = mysqli_query($connect, "
                             ORDER BY r.Id_Respon ASC
                         ");
                         // Hitung jumlah tanggapan yang masuk
-                        $jumlah_respon    = mysqli_num_rows($query_respon);
+                        $jumlah_respon = mysqli_num_rows($query_respon);
                         // Cek status apakah sudah ditanggapi (ada respon atau statusnya 'Selesai')
-                        $sudah_ditanggapi = ($jumlah_respon > 0 \vert{}\vert{} ($topik['Status'] ?? '') === 'Selesai');
+                        $sudah_ditanggapi = ($jumlah_respon > 0) || (($topik['Status'] ?? '') === 'Selesai');
                         ?>
 
                         <!-- TOPIC CARD DINAMIS -->
@@ -182,8 +182,8 @@ $query_topik = mysqli_query($connect, "
                                         <label class="field-label">Kategori</label>
                                         <select name="kategori" class="input-edit <?= !empty($errors['kategori']) ? 'input-error' : ''; ?>">
                                             <!-- Looping array kategori untuk opsi pilihan -->
-                                            <?php foreach ($daftar_kategori as$kat) : ?>
-                                                <option value="<?= $kat['Id_Kategori']; ?>" <?= ($topik['Id_Kategori'] ==$kat['Id_Kategori']) ? 'selected' : ''; ?>>
+                                            <?php foreach ($daftar_kategori as $kat) : ?>
+                                                <option value="<?= $kat['Id_Kategori']; ?>" <?= ($topik['Id_Kategori'] == $kat['Id_Kategori']) ? 'selected' : ''; ?>>
                                                     <?= htmlspecialchars($kat['Nama_Kategori']); ?>
                                                 </option>
                                             <?php endforeach; ?>
