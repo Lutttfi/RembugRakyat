@@ -100,7 +100,7 @@ $query_laporan = mysqli_query($connect, "
                 <p>Selamat Datang <?php echo htmlspecialchars($nama_expert); ?>! Kelola laporan dan tanggapi aspirasi masyarakat.</p>
             </div>
 
-            <!-- kotak putih besar untuk bagian daftar laporan terbaru -->
+            <!-- kotak putih besar untuk menampilkan daftar laporan terbaru -->
             <div class="kotak-laporan">
                 <!-- bagian atas kotak laporan -->
                 <div class="kepala-kotak">

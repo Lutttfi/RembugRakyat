@@ -94,7 +94,7 @@ $query_laporan = mysqli_query($connect, "
                 <p>Selamat Datang <?php echo htmlspecialchars($nama_user); ?>!</p>
             </div>
 
-            <!-- kotak putih besar untuk bagian daftar laporan terbaru -->
+            <!-- kotak putih besar untuk menampilkan semua laporan -->
             <div class="kotak-laporan">
                 
             <div class="list-item">
@@ -104,17 +104,16 @@ $query_laporan = mysqli_query($connect, "
                     <div class="item-laporan-lengkap">
                         <div class="atas-laporan">
                             <div class="teks-laporan">
-                                <!-- Tampilkan judul laporannya -->
+                                <!-- menampilkan judul laporannya -->
                                 <h3><?= $row["Judul_Topik"] ?></h3>
                                 
-                                <!-- menampilkan info pelapor, kategori, dan kapan dibuat -->
+                                <!-- menampilkan info dari pelapor, kategori, dan kapan dibuat -->
                                 <span class="tanggal">
-                                    Oleh <b><?= $row["nama_pelapor"] ?></b> • 
-                                    Kategori: <?= $row["Nama_Kategori"] ?> • 
+                                    Oleh <b><?= $row["nama_pelapor"] ?></b> • Kategori: <?= $row["Nama_Kategori"] ?> • 
                                     <?= $row["Created_At"] ?>
                                 </span>
                                 
-                                <!-- menampilkan isi cerita/keluhan laporannya -->
+                                <!-- menampilkan isi laporannya -->
                                 <p class="isi-singkat"><?= $row["Isi_Diskusi"] ?></p>
                             </div>
 
