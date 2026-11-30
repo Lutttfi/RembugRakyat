@@ -332,3 +332,21 @@ a {
   font-size: 14px;
   color: #0f172a;
 }
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #2563eb; /* Sesuaikan dengan warna biru tema Anda */
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.avatar:hover {
+    opacity: 0.9;
+}

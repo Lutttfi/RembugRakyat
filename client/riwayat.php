@@ -64,7 +64,7 @@ $query_topik = mysqli_query($connect, "
 <div class="layout">
     <!-- SIDEBAR -->
     <aside class="sidebar">
-        <a class="logo">
+        <a href="beranda.php" class="logo">
            <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
         </a>
         <nav class="menu">
@@ -90,8 +90,11 @@ $query_topik = mysqli_query($connect, "
     <main class="main-content">
         <!-- TOPBAR -->
         <header class="topbar">
-            <div class="topbar-title"></div>
-
+            <div class="topbar-title">
+                <a href="beranda.php" class="logo logo-dark">
+                    <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
+                </a>
+            </div>
             <div class="profile" style="display: flex; align-items: center; gap: 10px;">
                 <span style="font-size: 14px; font-weight: 600;">
                     <?= htmlspecialchars($nama_tampil); ?>
@@ -253,4 +256,4 @@ $query_topik = mysqli_query($connect, "
     </main>
 </div>
 </body>
-</html>
+</html> 
