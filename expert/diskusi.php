@@ -132,19 +132,6 @@ $query_topik = mysqli_query($connect, "
     </aside>
     <!-- KONTEN UTAMA -->
     <main class="main-content">
-        <!-- TOPBAR -->
-        <header class="topbar">
-            <div class="topbar-title"></div>
-
-            <div class="profile flex-center">
-                <span class="profile-name">
-                    <?= htmlspecialchars($nama_expert); ?>
-                </span>
-                <a href="profil.php" class="avatar" title="Lihat Profil">
-                    <?= strtoupper(substr(htmlspecialchars($nama_expert), 0, 1)); ?>
-                </a>
-            </div>
-        </header>
         <section class="content">
             <!-- HEADER HALAMAN -->
             <div class="form-header mb-20">

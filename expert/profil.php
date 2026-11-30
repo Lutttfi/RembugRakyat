@@ -59,18 +59,6 @@ $berhasil_password = ($_GET["berhasil"] ?? "") === "password";
     </aside>
 
     <main class="main-content">
-        <header class="topbar">
-            <div class="topbar-title"></div>
-
-            <div class="profile flex-center">
-                <span class="profile-name">
-                    <?= htmlspecialchars($user["username"]); ?>
-                </span>
-                <a href="profil.php" class="avatar" title="Lihat Profil">
-                    <?= strtoupper(substr(htmlspecialchars($user["username"]), 0, 1)); ?>
-                </a>
-            </div>
-        </header>
 
         <section class="content">
             <div class="profile-header">

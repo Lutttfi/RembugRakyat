@@ -87,22 +87,6 @@ $query_topik = mysqli_query($connect, "
     </aside>
     <!-- MAIN CONTENT -->
     <main class="main-content">
-        <!-- TOPBAR -->
-        <header class="topbar">
-            <div class="topbar-title">
-                <a href="beranda.php" class="logo logo-dark">
-                    <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
-                </a>
-            </div>
-            <div class="profile flex-center">
-                <span class="profile-name">
-                    <?= htmlspecialchars($nama_tampil); ?>
-                </span>
-                <a href="profil.php" class="avatar" title="Lihat Profil">
-                    <?= strtoupper(substr(htmlspecialchars($nama_tampil), 0, 1)); ?>
-                </a>
-            </div>
-        </header>
         <section class="content">
             <!-- Tampilkan alert hijau jika ada pesan sukses -->
             <?php if (!empty($pesan_sukses)) : ?>

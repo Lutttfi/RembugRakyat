@@ -78,24 +78,6 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
     </aside>
     <!-- MAIN CONTENT -->
     <main class="main-content">
-        <!-- TOPBAR -->
-        <header class="topbar">
-            <div class="topbar-title">
-                <!-- <a href="beranda.php" class="logo logo-dark">
-                   <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
-                </a> -->
-            </div>
-            <div class="profile flex-center">
-                <!-- Tampilkan nama user dengan htmlspecialchars untuk mencegah XSS -->
-                <span class="profile-name">
-                    <?= htmlspecialchars($nama_tampil); ?>
-                </span>
-                <!-- Ambil huruf pertama dari nama user untuk dijadikan inisial avatar -->
-                <a href="profil.php" class="avatar" title="Lihat Profil">
-                    <?= strtoupper(substr(htmlspecialchars($nama_tampil), 0, 1)); ?>
-                </a>
-            </div>
-        </header>
         <section class="content">
             <!-- FORM CLIENT -->
             <div class="form-container">

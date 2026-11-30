@@ -59,19 +59,6 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
     </aside>
     <!-- KONTEN UTAMA -->
     <main class="main-content">
-        <!-- TOPBAR -->
-        <header class="topbar">
-            <div class="topbar-title"></div>
-
-            <div class="profile flex-center">
-                <span class="profile-name">
-                    <?= htmlspecialchars($nama_expert); ?>
-                </span>
-                <a href="profil.php" class="avatar" title="Lihat Profil">
-                    <?= strtoupper(substr(htmlspecialchars($nama_expert), 0, 1)); ?>
-                </a>
-            </div>
-        </header>
         <section class="content">
             <!-- HEADER HALAMAN & TOMBOL NAVIGASI -->
             <div class="discussion-heading heading-bar">
