@@ -31,7 +31,7 @@ if (isset($_POST["ubah_profil"])) {
 <body>
 <div class="layout">
     <aside class="sidebar">
-        <a href="../index.php" class="logo">
+        <a class="logo">
             <span class="logo-icon">R</span>
             Rembug<b>Rakyat</b>
         </a>
@@ -53,12 +53,7 @@ if (isset($_POST["ubah_profil"])) {
 
     <main class="main-content">
         <header class="topbar">
-            <div class="topbar-title">
-                <a href="../index.php" class="logo logo-dark">
-                    <span class="logo-icon">R</span>
-                    Rembug<b>Rakyat</b>
-                </a>
-            </div>
+            <div class="topbar-title"></div>
             <div class="profile">
                 <a href="profil.php" class="avatar">
                     <?= strtoupper(substr(htmlspecialchars($user["username"]), 0, 1)); ?>

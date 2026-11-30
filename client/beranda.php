@@ -40,48 +40,28 @@ $query_laporan = mysqli_query($connect, "
 
     <!-- kotak menu samping sebelah kiri  -->
     <div class="sidebar">
-        <a href="index.php" class="logo">
-            <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
-        </a>
+        <a class="logo"><span class="ikon-logo">R</span> Rembug<b>Rakyat</b></a>
 
         <!-- daftar menu unutk berpindah-pindah halaman -->
         <div class="daftar-menu">
-            <a href="beranda.php" class="aktif">
-                <span>Beranda</span>
-            </a>
-            <a href="diskusi.php">
-                <span>Laporan</span>
-            </a>
-            <a href="riwayat.php">
-                <span>Riwayat Laporan</span>
-            </a>
-            <a href="profil.php">
-                <span>Profil Saya</span>
-            </a>
+            <a href="beranda.php" class="aktif">Beranda</a>
+            <a href="diskusi.php">Laporan</a>
+            <a href="riwayat.php">Riwayat Laporan</a>
+            <a href="profil.php">Profil Saya</a>
         </div>
-
-        <a href="../auth/logout.php" class="tombol-keluar">
-            <span>Keluar</span>
-        </a>
+        <a href="../auth/logout.php" class="tombol-keluar">Keluar</a>
     </div>
 
     <!-- wadah utama bagian kanan -->
     <div class="konten-kanan">
 
-        <!-- bar putih paling atas untuk judul dan tombol profil -->
+        <!-- bar putih paling atas untuk tombol profil -->
         <div class="topbar">
-            <!-- kotak bagian kiri tempat logo -->
-            <div class="judul-atas">
-                <a href="index.php" class="logo logo-gelap">
-                    <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
-                </a>
-            </div>
+            <div class="judul-atas"></div>
 
             <!-- kotak bagian kanan tempat tombol profil -->
             <div class="profil-user">
-                <a href="profil.php" class="foto-profil">
-                    Profil
-                </a>
+                <a href="profil.php" class="foto-profil">Profil</a>
             </div>
         </div>
 
@@ -108,10 +88,8 @@ $query_laporan = mysqli_query($connect, "
                                 <h3><?= $row["Judul_Topik"] ?></h3>
                                 
                                 <!-- menampilkan info dari pelapor, kategori, dan kapan dibuat -->
-                                <span class="tanggal">
-                                    Oleh <b><?= $row["nama_pelapor"] ?></b> • Kategori: <?= $row["Nama_Kategori"] ?> • 
-                                    <?= $row["Created_At"] ?>
-                                </span>
+                                <span class="tanggal">Oleh <b><?= $row["nama_pelapor"] ?></b> • Kategori: 
+                                <?= $row["Nama_Kategori"] ?> • <?= $row["Created_At"] ?></span>
                                 
                                 <!-- menampilkan isi laporannya -->
                                 <p class="isi-singkat"><?= $row["Isi_Diskusi"] ?></p>
