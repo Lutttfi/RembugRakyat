@@ -34,7 +34,7 @@ $query_laporan = mysqli_query($connect, "
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RembugRakyat - Beranda</title>
-    <link rel="stylesheet" href="../css/beranda.css">
+    <link rel="stylesheet" href="../css/beranda.css?v=4">
 </head>
 <body>
 
@@ -44,7 +44,6 @@ $query_laporan = mysqli_query($connect, "
     <!-- kotak menu samping sebelah kiri -->
     <div class="sidebar">
         <a class="logo"><span class="ikon-logo">R</span> Rembug<b>Rakyat</b></a>
-
         <!-- daftar menu untuk berpindah-pindah halaman -->
         <div class="daftar-menu">
             <a href="beranda.php" class="aktif">Beranda</a>
@@ -56,22 +55,8 @@ $query_laporan = mysqli_query($connect, "
         <a href="../auth/logout.php" class="tombol-keluar">Keluar</a>
     </div>
 
-    <!-- wadah utama bagian kanan  -->
-    <div class="konten-kanan">
-
-        <!-- bar putih paling atas untuk judul dan tombol profil -->
-        <div class="topbar">
-            <div class="judul-atas"></div>
-            <!-- kotak bagian kanan di  tempat tombol profil -->
-            <div class="profil-user" style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 14px; font-weight: 600;"><?= htmlspecialchars($nama_expert); ?></span>
-                <a href="profil.php" class="foto-profil" title="Lihat Profil"><?= strtoupper(substr(htmlspecialchars($nama_expert), 0, 1)); ?></a>
-            </div>
-        </div>
-
         <!-- wadah isi konten tengah -->
         <div class="isi-halaman">
-
             <!-- kotak judul halaman "Beranda - Expert" dan keterangannya -->
             <div class="header-beranda">
                 <h1>Beranda - Expert</h1>
@@ -121,8 +106,6 @@ $query_laporan = mysqli_query($connect, "
             </div>
 
         </div>
-
-    </div>
 
 </div>
 

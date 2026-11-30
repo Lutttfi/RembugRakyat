@@ -22,7 +22,7 @@ if (!$data_user) {
 }
 
 // Mengambil username untuk ditampilkan
-$nama_user = $data_user["Username"] ?? $data_user["username"] ?? "Pengguna";
+$nama_user = $data_user["Username"] ?? $data_user["username"];
 
 // Mengambil semua laporan dari client
 $query_laporan = mysqli_query($connect, "
@@ -40,8 +40,7 @@ $query_laporan = mysqli_query($connect, "
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RembugRakyat - Beranda</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/beranda.css">
+    <link rel="stylesheet" href="../css/beranda.css?v=4">
 </head>
 <body>
 
@@ -62,26 +61,8 @@ $query_laporan = mysqli_query($connect, "
         <a href="../auth/logout.php" class="tombol-keluar">Keluar</a>
     </div>
 
-    <!-- wadah utama bagian kanan -->
-    <div class="konten-kanan">
-
-        <!-- bar putih paling atas untuk profil -->
-        <div class="topbar">
-            <div class="judul-atas"></div>
-            <!-- tombol profil -->
-            <div class="profil-user" style="display: flex; align-items: center; gap: 12px;">
-                <span style="font-size: 14px; font-weight: 600; color: #1e293b;">
-                    <?= htmlspecialchars($nama_user); ?>
-                </span>
-                <a href="profil.php" class="avatar" title="Lihat Profil">
-                    <?= strtoupper(substr(htmlspecialchars($nama_user), 0, 1)); ?>
-                </a>
-            </div>
-        </div>
-
         <!-- wadah isi konten tengah -->
         <div class="isi-halaman">
-
             <!-- kotak judul halaman "Beranda" dan sapaan selamat datang -->
             <div class="header-beranda">
                 <h1>Beranda</h1>
@@ -92,7 +73,7 @@ $query_laporan = mysqli_query($connect, "
             <div class="kotak-laporan">
                 <div class="list-item">
                     <!-- mengambil semua laporan dari database -->
-                    <?php while ($row = mysqli_fetch_assoc($query_laporan)) : ?>
+                    <?php while ($row = mysqli_fetch_assoc($query_laporan)) { ?>
                         <div class="item-laporan-lengkap">
                             <div class="atas-laporan">
                                 <div class="teks-laporan">
@@ -101,23 +82,20 @@ $query_laporan = mysqli_query($connect, "
                                     
                                     <!-- menampilkan info dari pelapor, kategori, dan kapan dibuat -->
                                     <span class="tanggal">
-                                        Oleh <b><?= htmlspecialchars($row["nama_pelapor"]); ?></b> • 
-                                        Kategori: <?= htmlspecialchars($row["Nama_Kategori"]); ?> • 
+                                        Oleh <b><?= htmlspecialchars($row["nama_pelapor"]); ?></b> • Kategori: <?= htmlspecialchars($row["Nama_Kategori"]); ?> • 
                                         <?= htmlspecialchars($row["Created_At"]); ?>
                                     </span>
                                     
                                     <!-- menampilkan isi laporannya -->
-                                    <p class="isi-singkat"><?= nl2br(htmlspecialchars($row["Isi_Diskusi"])); ?></p>
+                                    <p class="isi-singkat"><?=(htmlspecialchars($row["Isi_Diskusi"])); ?></p>
                                 </div>
                             </div>
                         </div>
-                    <?php endwhile; ?>
+                    <?php } ?>
                 </div>
             </div>
 
         </div>
-
-    </div>
 
 </div>
 
