@@ -42,25 +42,6 @@ $query_laporan = mysqli_query($connect, "
     <title>RembugRakyat - Beranda</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="../css/beranda.css">
-    <style>
-        .avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background-color: #e8effd;
-            color: #2563eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 14px;
-            text-decoration: none;
-            transition: background-color 0.2s ease;
-        }
-        .avatar:hover {
-            background-color: #dbe6fc;
-        }
-    </style>
 </head>
 <body>
 
@@ -87,7 +68,7 @@ $query_laporan = mysqli_query($connect, "
         <!-- bar putih paling atas untuk profil -->
         <div class="topbar">
             <div class="judul-atas"></div>
-
+            <!-- tombol profil -->
             <div class="profil-user" style="display: flex; align-items: center; gap: 12px;">
                 <span style="font-size: 14px; font-weight: 600; color: #1e293b;">
                     <?= htmlspecialchars($nama_user); ?>
