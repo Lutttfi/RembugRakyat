@@ -12,7 +12,7 @@ if (!isset($_SESSION["login"])) {
 $id_user    = $_SESSION["id_user"];
 $query_user = mysqli_query($connect, "SELECT Username FROM user WHERE Id_User = '$id_user'");
 $data_user  = mysqli_fetch_assoc($query_user);
-$nama_user  = $data_user["Username"] ?? "Manusia";
+$nama_user  = $data_user["Username"] ??;
 
 
 // mengambil semua laporan dari client
