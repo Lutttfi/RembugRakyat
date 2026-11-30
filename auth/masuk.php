@@ -46,7 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -54,12 +54,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <!-- Navbar -->
+    <!-- HEADER -->
     <header class="navbar">
         <a class="logo"><span class="logo-icon">R</span> Rembug<b>Rakyat</b></a>
     </header>
     <!-- CONTENT -->
-    <content class="register">
+    <div class="register">
         <div class="form-content">
             <h1>Masuk ke Akun</h1>
             <p class="form-subtitle"> Belum punya akun? <a href="daftar.php">Daftar di sini</a></p>
@@ -77,6 +77,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <a href="../index.php" class="btn-kembali">Kembali ke Halaman Utama</a>
             </form>
         </div>
-    </content>
+    </div>
 </body>
 </html>
