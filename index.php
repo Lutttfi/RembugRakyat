@@ -67,9 +67,7 @@
       <div class="footer-col">
         <h4>Navigasi</h4>
         <a href="#beranda">Beranda</a>
-        <a href="#trending">Trending</a>
         <a href="#tentang">Tentang</a>
-        <a href="#kontak">Kontak</a>
       </div>
 
       <div class="footer-col">

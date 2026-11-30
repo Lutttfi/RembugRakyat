@@ -150,7 +150,6 @@ h2 {
 }
 
 .icon {
-  flex-shrink: 0;
   width: 38px;
   height: 38px;
   line-height: 38px;
@@ -160,7 +159,6 @@ h2 {
 }
 
 .num {
-  flex-shrink: 0;
   width: 30px;
   height: 30px;
   line-height: 30px;
@@ -174,10 +172,6 @@ h2 {
 .footer {
   padding: 40px;
   background: #0d2447;
-  color: white;
-}
-
-.footer .logo {
   color: white;
 }
 

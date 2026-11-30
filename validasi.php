@@ -226,7 +226,7 @@ function ambilProfil($connect, $id_user)
 {
     $query = mysqli_prepare(
         $connect,
-        "SELECT Id_User, username, email, role
+        "SELECT Id_User, username, email, nomor, role
          FROM user WHERE Id_User = ?"
     );
 
@@ -283,23 +283,25 @@ function prosesEditProfil($connect, $id_user, &$form, &$error)
 {
     $username = trim($_POST["username"] ?? "");
     $email = trim($_POST["email"] ?? "");
+    $nomor = trim($_POST["nomor"]??"");
 
-    $form = ["username" => $username, "email" => $email];
+    $form = ["username" => $username, "email" => $email, "nomor" => $nomor];
     $errors = [];
 
     valUsername($errors, $username);
     valEmail($errors, $email);
+    valNomor($errors, $nomor);
 
     // Username / email tidak boleh dipakai akun lain
     if (empty($errors)) {
         $cek = mysqli_prepare(
             $connect,
             "SELECT Id_User FROM user
-             WHERE (username = ? OR email = ?)
+             WHERE (username = ? OR email = ? OR nomor = ?)
              AND Id_User != ?"
         );
 
-        mysqli_stmt_bind_param($cek, "ssi", $username, $email, $id_user);
+        mysqli_stmt_bind_param($cek, "sssi", $username, $email, $nomor, $id_user);
         mysqli_stmt_execute($cek);
         $hasil_cek = mysqli_stmt_get_result($cek);
 
@@ -311,10 +313,10 @@ function prosesEditProfil($connect, $id_user, &$form, &$error)
     if (empty($errors)) {
         $update = mysqli_prepare(
             $connect,
-            "UPDATE user SET username = ?, email = ? WHERE Id_User = ?"
+            "UPDATE user SET username = ?, email = ?, nomor = ? WHERE Id_User = ?"
         );
 
-        mysqli_stmt_bind_param($update, "ssi", $username, $email, $id_user);
+        mysqli_stmt_bind_param($update, "sssi", $username, $email, $nomor, $id_user);
 
         if (mysqli_stmt_execute($update)) {
             return true;
