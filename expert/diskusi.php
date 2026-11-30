@@ -102,7 +102,6 @@ $query_topik = mysqli_query($connect, "
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rembug Rakyat - Laporan & Tanggapan Expert</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -114,17 +113,17 @@ $query_topik = mysqli_query($connect, "
         </a>
         <nav class="menu">
             <a href="beranda.php">
-                <i class="fa-solid fa-house"></i> <span>Beranda</span>
+                <span>Beranda</span>
             </a>
             <!-- Diberi class 'active' untuk menandai halaman yang sedang dibuka -->
             <a href="diskusi.php" class="active">
-                <i class="fa-solid fa-comments"></i> <span>Laporan</span>
+                <span>Laporan</span>
             </a>
             <a href="riwayat.php">
-                <i class="fa-solid fa-clock-rotate-left"></i> <span>Riwayat Tanggapan</span>
+                <span>Riwayat Tanggapan</span>
             </a>
             <a href="profil.php">
-                <i class="fa-solid fa-user-gear"></i> <span>Profil Saya</span>
+                <span>Profil Saya</span>
             </a>
         </nav>
         <a href="../auth/logout.php" class="logout">
@@ -150,7 +149,6 @@ $query_topik = mysqli_query($connect, "
             <!-- HEADER HALAMAN -->
             <div class="form-header" style="margin-bottom: 20px;">
                 <div class="header-icon">
-                    <i class="fa-solid fa-inbox"></i>
                 </div>
                 <div class="header-text">
                     <h1>Laporan & Diskusi Masuk</h1>
@@ -236,7 +234,7 @@ $query_topik = mysqli_query($connect, "
                             ?>
                             <div style="margin-bottom: 16px;">
                                 <a href="<?= htmlspecialchars($url_lampiran); ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #2563eb; text-decoration: none; background: #eff6ff; padding: 6px 12px; border-radius: 6px;">
-                                    <i class="fa-solid fa-paperclip"></i> Lihat Lampiran (<?= htmlspecialchars($nama_file); ?>)
+                                    Lihat Lampiran (<?= htmlspecialchars($nama_file); ?>)
                                 </a>
                             </div>
                         <?php endif; ?>
@@ -244,7 +242,7 @@ $query_topik = mysqli_query($connect, "
                         <?php if ($query_respon && mysqli_num_rows($query_respon) > 0): ?>
                             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
                                 <strong style="display: block; font-size: 13px; color: #0f172a; margin-bottom: 12px;">
-                                    <i class="fa-solid fa-comments"></i> Tanggapan Expert (<?= mysqli_num_rows($query_respon); ?>):
+                                    Tanggapan Expert (<?= mysqli_num_rows($query_respon); ?>):
                                 </strong>
                                 <!-- Looping setiap tanggapan yang ada -->
                                 <?php while ($resp = mysqli_fetch_assoc($query_respon)): ?>
@@ -273,14 +271,14 @@ $query_topik = mysqli_query($connect, "
                                             <?php if ($milik_sendiri && $edit_id !== $id_resp_cur): ?>
                                                 <div style="display: flex; align-items: center; gap: 10px;">
                                                     <a href="diskusi.php?edit=<?= $id_resp_cur; ?>#topik-<?= $id_topik_cur; ?>" style="font-size: 12px; color: #2563eb; text-decoration: none;">
-                                                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                                                        Edit
                                                     </a>
                                                     <!-- Form hapus tanggapan menggunakan metode POST -->
                                                     <form method="POST" action="diskusi.php" style="margin: 0; display: inline;">
                                                         <input type="hidden" name="id_respon" value="<?= $id_resp_cur; ?>">
                                                         <input type="hidden" name="id_topik" value="<?= $id_topik_cur; ?>">
                                                         <button type="submit" name="hapus_respon" style="background: none; border: none; padding: 0; font-size: 12px; color: #dc2626; cursor: pointer; font-family: inherit;">
-                                                            <i class="fa-solid fa-trash"></i> Hapus
+                                                            Hapus
                                                         </button>
                                                     </form>
                                                 </div>

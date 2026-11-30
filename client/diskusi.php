@@ -48,7 +48,6 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RembugRakyat - Form Laporan</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -60,17 +59,17 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
         </a>
         <nav class="menu">
             <a href="beranda.php">
-                <i class="fa-solid fa-house"></i> <span>Beranda</span>
+                <span>Beranda</span>
             </a>
             <!-- Diberi class 'active' untuk menandai halaman yang sedang dibuka -->
             <a href="diskusi.php" class="active">
-                <i class="fa-solid fa-comments"></i> <span>Laporan</span>
+                <span>Laporan</span>
             </a>
             <a href="riwayat.php">
-                <i class="fa-solid fa-clock-rotate-left"></i> <span>Riwayat Laporan</span>
+                <span>Riwayat Laporan</span>
             </a>
             <a href="profil.php">
-                <i class="fa-solid fa-user-gear"></i> <span>Profil Saya</span>
+                <span>Profil Saya</span>
             </a>
         </nav>
         <a href="../auth/logout.php" class="logout">
@@ -102,7 +101,6 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
             <div class="form-container">
                 <div class="form-header">
                     <div class="header-icon">
-                        <i class="fa-solid fa-comments"></i>
                     </div>
                     <div class="header-text">
                         <h1>Mulai Topik Diskusi</h1>

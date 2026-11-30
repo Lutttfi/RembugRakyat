@@ -29,7 +29,6 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rembug Rakyat - Riwayat Tanggapan Expert</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -41,17 +40,17 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
         </a>
         <nav class="menu">
             <a href="beranda.php">
-                <i class="fa-solid fa-house"></i> <span>Beranda</span>
+                <span>Beranda</span>
             </a>
             <a href="diskusi.php">
-                <i class="fa-solid fa-comments"></i> <span>Laporan</span>
+                <span>Laporan</span>
             </a>
             <!-- Diberi class 'active' untuk menandai halaman yang sedang dibuka -->
             <a href="riwayat.php" class="active">
-                <i class="fa-solid fa-clock-rotate-left"></i> <span>Riwayat Tanggapan</span>
+                <span>Riwayat Tanggapan</span>
             </a>
             <a href="profil.php">
-                <i class="fa-solid fa-user-gear"></i> <span>Profil Saya</span>
+                <span>Profil Saya</span>
             </a>
         </nav>
         <a href="../auth/logout.php" class="logout">
@@ -132,7 +131,7 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
                                 ?>
                                 <div style="margin-bottom: 16px;">
                                     <a href="<?= htmlspecialchars($url_lampiran); ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #2563eb; text-decoration: none; background: #eff6ff; padding: 6px 12px; border-radius: 6px;">
-                                        <i class="fa-solid fa-paperclip"></i> Lihat Lampiran (<?= htmlspecialchars($nama_file); ?>)
+                                        Lihat Lampiran (<?= htmlspecialchars($nama_file); ?>)
                                     </a>
                                 </div>
                             <?php endif; ?>
@@ -143,7 +142,7 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
                                 <?php while ($respon = mysqli_fetch_assoc($query_respon)) : ?>
                                     <div class="response-card">
                                         <div class="expert-name">
-                                            <span class="expert-avatar"><i class="fa-solid fa-user-shield"></i></span>
+                                            <span class="expert-avatar"><?= strtoupper(substr(htmlspecialchars($respon["Nama_Expert"] ?? "E"), 0, 1)); ?></span>
                                             <strong><?= htmlspecialchars($respon['Nama_Expert'] ?? 'Expert'); ?></strong>
                                             <span class="expert-label">Expert</span>
                                         </div>

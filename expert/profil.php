@@ -27,7 +27,6 @@ $berhasil_password = ($_GET["berhasil"] ?? "") === "password";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil Saya</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
@@ -39,19 +38,19 @@ $berhasil_password = ($_GET["berhasil"] ?? "") === "password";
         </a>
         <nav class="menu">
             <a href="beranda.php">
-                <i class="fa-solid fa-house"></i> <span>Beranda</span>
+                <span>Beranda</span>
             </a>
 
             <a href="diskusi.php">
-                <i class="fa-solid fa-comments"></i> <span>Laporan</span>
+                <span>Laporan</span>
             </a>
             
             <a href="riwayat.php">
-                <i class="fa-solid fa-clock-rotate-left"></i> <span>Riwayat Tanggapan</span>
+                <span>Riwayat Tanggapan</span>
             </a>
 
             <a href="profil.php" class="active">
-                <i class="fa-solid fa-user-gear"></i> <span>Profil Saya</span>
+                <span>Profil Saya</span>
             </a>
         </nav>
         <a href="../auth/logout.php" class="logout">
@@ -169,7 +168,6 @@ $berhasil_password = ($_GET["berhasil"] ?? "") === "password";
                     type="password"
                     name="password"
                     placeholder="Masukkan password baru"
-                    required
                 >
             </div>
 
@@ -179,7 +177,6 @@ $berhasil_password = ($_GET["berhasil"] ?? "") === "password";
                     type="password"
                     name="confirm_password"
                     placeholder="Ulangi password baru"
-                    required
                 >
             </div>
 
