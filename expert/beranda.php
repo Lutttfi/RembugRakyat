@@ -43,29 +43,17 @@ $query_laporan = mysqli_query($connect, "
 
     <!-- kotak menu samping sebelah kiri -->
     <div class="sidebar">
-        <a href="beranda.php" class="logo">
-            <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
-        </a>
+        <a href="beranda.php" class="logo"><span class="ikon-logo">R</span> Rembug<b>Rakyat</b></a>
 
         <!-- daftar menu untuk berpindah-pindah halaman -->
         <div class="daftar-menu">
-            <a href="beranda.php" class="aktif">
-                <span>Beranda</span>
-            </a>
-            <a href="diskusi.php">
-                <span>Laporan</span>
-            </a>
-            <a href="riwayat.php">
-                <span>Riwayat Tanggapan</span>
-            </a>
-            <a href="profil.php">
-                <span>Profil Saya</span>
-            </a>
+            <a href="beranda.php" class="aktif">Beranda</a>
+            <a href="diskusi.php">Laporan</a>
+            <a href="riwayat.php">Riwayat Tanggapan</a>
+            <a href="profil.php">Profil Saya</a>
         </div>
 
-        <a href="../auth/logout.php" class="tombol-keluar">
-            <span>Keluar</span>
-        </a>
+        <a href="../auth/logout.php" class="tombol-keluar">Keluar</a>
     </div>
 
     <!-- wadah utama bagian kanan  -->
