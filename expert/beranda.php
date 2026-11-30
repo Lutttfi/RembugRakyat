@@ -2,19 +2,19 @@
 session_start();
 require "../validasi.php";
 
-// Cek apakah user sudah login, kalau belum arahkan ke halaman masuk
+// mengecek apakah user sudah login
 if (!isset($_SESSION["login"])) {
     header("Location: ../auth/masuk.php");
     exit();
 }
 
-// mengambil nama expert yang sedang login untuk sapaan di atas
+// mengambil nama expert yang sedang login
 $id_user     = $_SESSION["id_user"];
 $query_user  = mysqli_query($connect, "SELECT Username FROM user WHERE Id_User = '$id_user'");
 $data_user   = mysqli_fetch_assoc($query_user);
-$nama_expert = $data_user["Username"] ?? "Expert";
+$nama_expert = $data_user["Username"];
 
-// mengambil semua laporan client dan jawaban expert 
+// mengambil semua laporan dari client dan jawaban expert 
 $query_laporan = mysqli_query($connect, "
     SELECT topik.Judul_Topik, topik.Isi_Diskusi, topik.Status, topik.Created_At,
         pelapor.Username AS nama_pelapor, kategori.Nama_Kategori,
@@ -73,14 +73,14 @@ $query_laporan = mysqli_query($connect, "
 
         <!-- bar putih paling atas untuk judul dan tombol profil -->
         <div class="topbar">
-            <!-- kotak bagian kiri di topbar (tempat logo) -->
+            <!-- kotak bagian kiri di tempat logo -->
             <div class="judul-atas">
                 <a href="beranda.php" class="logo logo-gelap">
                     <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
                 </a>
             </div>
 
-            <!-- kotak bagian kanan di topbar (tempat tombol profil) -->
+            <!-- kotak bagian kanan di  tempat tombol profil -->
             <div class="profil-user" style="display: flex; align-items: center; gap: 10px;">
                 <span style="font-size: 14px; font-weight: 600;">
                     <?= htmlspecialchars($nama_expert); ?>
@@ -94,7 +94,7 @@ $query_laporan = mysqli_query($connect, "
         <!-- wadah isi konten tengah -->
         <div class="isi-halaman">
 
-            <!-- kotak judul halaman "Beranda - Expert" dan keterangan -->
+            <!-- kotak judul halaman "Beranda - Expert" dan keterangannya -->
             <div class="header-beranda">
                 <h1>Beranda - Expert</h1>
                 <p>Selamat Datang <?php echo htmlspecialchars($nama_expert); ?>! Kelola laporan dan tanggapi aspirasi masyarakat.</p>
@@ -115,20 +115,20 @@ $query_laporan = mysqli_query($connect, "
                         <div class="item-laporan-lengkap">
                             <div class="atas-laporan">
                                 <div class="teks-laporan">
-                                    <!-- Judul laporan dari client -->
+                                    <!-- menampilkan judul laporan dari client -->
                                     <h3><?= htmlspecialchars($row["Judul_Topik"]) ?></h3>
                                     
-                                    <!-- nama client yang melapor, kategori, dan tanggal -->
+                                    <!-- menampilkan nama client yang melapor, kategori, dan tanggal -->
                                     <span class="tanggal">
                                         Oleh <b><?= htmlspecialchars($row["nama_pelapor"]) ?></b> • 
                                         Kategori: <?= htmlspecialchars($row["Nama_Kategori"]) ?> • 
                                         <?= htmlspecialchars($row["Created_At"]) ?>
                                     </span>
                                     
-                                    <!-- Isi keluhan/aspirasi dari client -->
+                                    <!-- menampilkan isi keluhan/aspirasi dari client -->
                                     <p class="isi-singkat"><?= nl2br(htmlspecialchars($row["Isi_Diskusi"])) ?></p>
                                 </div>
-
+                            <!-- menampilkan jawaban dari expert -->
                             </div>
                             <?php if (!empty($row["Isi_Respon"])) { ?>
                                 <div class="kotak-jawaban">

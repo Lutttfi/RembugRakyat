@@ -2,7 +2,7 @@
 session_start();
 require "../validasi.php";
 
-// Cek login
+// mengecek apakah user sudah login
 if (!isset($_SESSION["login"])) {
     header("Location: ../auth/masuk.php");
     exit();
@@ -12,7 +12,7 @@ if (!isset($_SESSION["login"])) {
 $id_user    = $_SESSION["id_user"];
 $query_user = mysqli_query($connect, "SELECT Username FROM user WHERE Id_User = '$id_user'");
 $data_user  = mysqli_fetch_assoc($query_user);
-$nama_user  = $data_user["Username"] ??;
+$nama_user  = $data_user["Username"] ;
 
 
 // mengambil semua laporan dari client
@@ -70,14 +70,14 @@ $query_laporan = mysqli_query($connect, "
 
         <!-- bar putih paling atas untuk judul dan tombol profil -->
         <div class="topbar">
-            <!-- kotak bagian kiri di topbar (tempat logo) -->
+            <!-- kotak bagian kiri tempat logo -->
             <div class="judul-atas">
                 <a href="index.php" class="logo logo-gelap">
                     <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
                 </a>
             </div>
 
-            <!-- kotak bagian kanan di topbar (tempat tombol profil) -->
+            <!-- kotak bagian kanan tempat tombol profil -->
             <div class="profil-user">
                 <a href="profil.php" class="foto-profil">
                     Profil
