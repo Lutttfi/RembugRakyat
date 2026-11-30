@@ -38,7 +38,7 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
 
     <!-- SIDEBAR NAVIGASI -->
     <aside class="sidebar">
-        <a href="../index.php" class="logo">
+        <a class="logo">
            <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
         </a>
 
@@ -67,11 +67,7 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
 
         <!-- TOPBAR -->
         <header class="topbar">
-            <div class="topbar-title">
-                <a href="../index.php" class="logo logo-dark">
-                    <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
-                </a>
-            </div>
+            <div class="topbar-title"></div>
 
             <div class="profile" style="display: flex; align-items: center; gap: 10px;">
                 <span style="font-size: 14px; font-weight: 600;">

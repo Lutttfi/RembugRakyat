@@ -43,7 +43,7 @@ $query_laporan = mysqli_query($connect, "
 
     <!-- kotak menu samping sebelah kiri -->
     <div class="sidebar">
-        <a href="beranda.php" class="logo"><span class="ikon-logo">R</span> Rembug<b>Rakyat</b></a>
+        <a class="logo"><span class="ikon-logo">R</span> Rembug<b>Rakyat</b></a>
 
         <!-- daftar menu untuk berpindah-pindah halaman -->
         <div class="daftar-menu">
@@ -61,21 +61,11 @@ $query_laporan = mysqli_query($connect, "
 
         <!-- bar putih paling atas untuk judul dan tombol profil -->
         <div class="topbar">
-            <!-- kotak bagian kiri di tempat logo -->
-            <div class="judul-atas">
-                <a href="beranda.php" class="logo logo-gelap">
-                    <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
-                </a>
-            </div>
-
+            <div class="judul-atas"></div>
             <!-- kotak bagian kanan di  tempat tombol profil -->
             <div class="profil-user" style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 14px; font-weight: 600;">
-                    <?= htmlspecialchars($nama_expert); ?>
-                </span>
-                <a href="profil.php" class="foto-profil" title="Lihat Profil">
-                    <?= strtoupper(substr(htmlspecialchars($nama_expert), 0, 1)); ?>
-                </a>
+                <span style="font-size: 14px; font-weight: 600;"><?= htmlspecialchars($nama_expert); ?></span>
+                <a href="profil.php" class="foto-profil" title="Lihat Profil"><?= strtoupper(substr(htmlspecialchars($nama_expert), 0, 1)); ?></a>
             </div>
         </div>
 
@@ -108,8 +98,7 @@ $query_laporan = mysqli_query($connect, "
                                     
                                     <!-- menampilkan nama client yang melapor, kategori, dan tanggal -->
                                     <span class="tanggal">
-                                        Oleh <b><?= htmlspecialchars($row["nama_pelapor"]) ?></b> • 
-                                        Kategori: <?= htmlspecialchars($row["Nama_Kategori"]) ?> • 
+                                        Oleh <b><?= htmlspecialchars($row["nama_pelapor"]) ?></b> • Kategori: <?= htmlspecialchars($row["Nama_Kategori"]) ?> • 
                                         <?= htmlspecialchars($row["Created_At"]) ?>
                                     </span>
                                     
@@ -120,7 +109,8 @@ $query_laporan = mysqli_query($connect, "
                             </div>
                             <?php if (!empty($row["Isi_Respon"])) { ?>
                                 <div class="kotak-jawaban">
-                                    <b>Jawaban Expert (<?= htmlspecialchars($row["nama_expert"]) ?>):</b><br>
+                                    <b>Jawaban Expert (<?= htmlspecialchars($row["nama_expert"]) ?>):</b>
+                                    <br>
                                     <?= htmlspecialchars($row["Isi_Respon"]) ?>
                                 </div>
                             <?php } ?>

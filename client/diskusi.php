@@ -52,7 +52,7 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
-        <a href="beranda.php" class="logo">
+        <a class="logo">
             <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
         </a>
 
@@ -82,9 +82,9 @@ $query_kategori = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kat
         <!-- TOPBAR -->
         <header class="topbar">
             <div class="topbar-title">
-                <a href="beranda.php" class="logo logo-dark">
+                <!-- <a href="beranda.php" class="logo logo-dark">
                    <span class="ikon-logo">R</span> Rembug<b>Rakyat</b>
-                </a>
+                </a> -->
             </div>
 
             <div class="profile" style="display: flex; align-items: center; gap: 10px;">

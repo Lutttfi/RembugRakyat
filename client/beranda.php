@@ -40,7 +40,7 @@ $query_laporan = mysqli_query($connect, "
 
     <!-- kotak menu samping sebelah kiri  -->
     <div class="sidebar">
-        <a href="index.php" class="logo"><span class="ikon-logo">R</span> Rembug<b>Rakyat</b></a>
+        <a class="logo"><span class="ikon-logo">R</span> Rembug<b>Rakyat</b></a>
 
         <!-- daftar menu unutk berpindah-pindah halaman -->
         <div class="daftar-menu">
@@ -55,12 +55,9 @@ $query_laporan = mysqli_query($connect, "
     <!-- wadah utama bagian kanan -->
     <div class="konten-kanan">
 
-        <!-- bar putih paling atas untuk judul dan tombol profil -->
+        <!-- bar putih paling atas untuk tombol profil -->
         <div class="topbar">
-            <!-- kotak bagian kiri tempat logo -->
-            <div class="judul-atas">
-                <a href="index.php" class="logo logo-gelap"><span class="ikon-logo">R</span> Rembug<b>Rakyat</b></a>
-            </div>
+            <div class="judul-atas"></div>
 
             <!-- kotak bagian kanan tempat tombol profil -->
             <div class="profil-user">
