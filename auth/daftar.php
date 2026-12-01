@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $role = htmlspecialchars($_POST["role"] ?? "");
     $nomor = htmlspecialchars($_POST["nomor"] ?? "");
 
-    // Validasi input
+    // VALIDASI INPUT
     $errors = valUsername($errors, $username);
     $errors = valEmail($errors, $email);
     $errors = valPassword($errors, $password);
@@ -22,7 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $errors = valRole($errors, $role);
     $errors = valNomor($errors, $nomor);
 
-    // Cek username jika validasi username berhasil
+    // CEK USERNAME
     if (!isset($errors["username"])) {
 
         $sql = "SELECT username FROM user WHERE username = ?";
@@ -38,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stmt->close();
     }
 
-    // Cek email jika validasi email berhasil
+    // CEK EMAIL
     if (!isset($errors["email"])) {
         $sql = "SELECT email FROM user WHERE email = ?";
         $stmt = $connect->prepare($sql);
@@ -52,7 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stmt->close();
     }
 
-    // Jika tidak ada error, simpan data
+    // MENYMPAN DATA JIKA TIDAK ADA ERROR
     if (empty($errors)) {
         $sql = "INSERT INTO user (username, email, password, nomor, role)
                 VALUES (?, ?, SHA2(?, 0), ?, ?)";

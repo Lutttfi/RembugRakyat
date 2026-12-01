@@ -1,20 +1,6 @@
 <?php
 require_once __DIR__ . "/database/koneksi.php";
 
-// Function untuk mengupdate data berdasarkan ID
-function update_buku($Id_User, $Username, $Password, $Email, $Role)
-{
-    global $connect;
-    $query = "UPDATE user SET
-            username='$Username',
-            email='$Email',
-            password=SHA2('$Password', 0),
-            role='$Role'
-            WHERE id_user=$Id_User";
-
-    mysqli_query($connect, $query);
-}
-
 #VALIDASI FORM INPUTAN WAJIB FORM
 function requiredCheck($field)
 {
@@ -285,82 +271,190 @@ function wajibLogin($connect, $role_wajib)
     return $user;
 }
 
-function prosesEditProfil($connect, $id_user, &$form, &$error)
-{
-    $username = trim($_POST["username"] ?? "");
-    $email = trim($_POST["email"] ?? "");
-    $nomor = trim($_POST["nomor"]??"");
+    function prosesEditProfil($connect, $id_user, &$form, &$error)
+    {
+        $username = trim($_POST["username"] ?? "");
+        $email = trim($_POST["email"] ?? "");
+        $nomor = trim($_POST["nomor"] ?? "");
+        $form = [
+            "username" => $username,
+            "email" => $email,
+            "nomor" => $nomor
+        ];
 
-    $form = ["username" => $username, "email" => $email, "nomor" => $nomor];
-    $errors = [];
+        $errors = [];
 
-    valUsername($errors, $username);
-    valEmail($errors, $email);
-    valNomor($errors, $nomor);
+       // Melakukan validasi data profil
+        valUsername($errors, $username);
+        valEmail($errors, $email);
+        valNomor($errors, $nomor);
 
-    // Username / email tidak boleh dipakai akun lain
-    if (empty($errors)) {
-        $cek = mysqli_prepare(
-            $connect,
-            "SELECT Id_User FROM user
-             WHERE (username = ? OR email = ? OR nomor = ?)
-             AND Id_User != ?"
-        );
+        if (empty($errors)) {
+            $cek = mysqli_prepare(
+                $connect,
+                "SELECT username, email, nomor
+                FROM user
+                WHERE (username = ? OR email = ? OR nomor = ?)
+                AND Id_User != ?"
+            );
 
-        mysqli_stmt_bind_param($cek, "sssi", $username, $email, $nomor, $id_user);
-        mysqli_stmt_execute($cek);
-        $hasil_cek = mysqli_stmt_get_result($cek);
+            if ($cek) {
+                mysqli_stmt_bind_param(
+                    $cek,
+                    "sssi",
+                    $username,
+                    $email,
+                    $nomor,
+                    $id_user
+                );
 
-        if (mysqli_num_rows($hasil_cek) > 0) {
-            $errors["akun"] = "Username atau email sudah digunakan akun lain.";
-        }
-    }
+                mysqli_stmt_execute($cek);
 
-    if (empty($errors)) {
-        $update = mysqli_prepare(
-            $connect,
-            "UPDATE user SET username = ?, email = ?, nomor = ? WHERE Id_User = ?"
-        );
+                $hasil_cek = mysqli_stmt_get_result($cek);
+                while ($data_cek = mysqli_fetch_assoc($hasil_cek)) {
+                    if ($data_cek["username"] === $username) {
+                        $errors["username"] =
+                            "Username sudah digunakan akun lain.";
+                    }
 
-        mysqli_stmt_bind_param($update, "sssi", $username, $email, $nomor, $id_user);
+                    if ($data_cek["email"] === $email) {
+                        $errors["email"] =
+                            "Email sudah digunakan akun lain.";
+                    }
 
-        if (mysqli_stmt_execute($update)) {
-            return true;
-        }
+                    if ($data_cek["nomor"] === $nomor) {
+                        $errors["nomor"] =
+                            "Nomor telepon sudah digunakan akun lain.";
+                    }
+                }
 
-        $errors["db"] = "Gagal memperbarui profil.";
-    }
-
-    $error = implode("<br>", array_map("htmlspecialchars", array_values($errors)));
-    return false;
-}
-
-function prosesUbahPassword($connect, $id_user, &$error)
-{
-    $password = $_POST["password"] ?? "";
-    $confirm_password = $_POST["confirm_password"] ?? "";
-
-    $errors = [];
-
-    valPassword($errors, $password);
-    valConfirmPassword($errors, $password, $confirm_password);
-
-    if (empty($errors)) {
-        $update = mysqli_prepare(
-            $connect,
-            "UPDATE user SET password = SHA2(?, 0) WHERE Id_User = ?"
-        );
-
-        mysqli_stmt_bind_param($update, "si", $password, $id_user);
-
-        if (mysqli_stmt_execute($update)) {
-            return true;
+                mysqli_stmt_close($cek);
+            } else {
+                $errors["database"] =
+                    "Gagal memeriksa data profil.";
+            }
         }
 
-        $errors["db"] = "Gagal mengubah password.";
+        // Memperbarui profil jika semua validasi berhasil
+        if (empty($errors)) {
+            $update = mysqli_prepare(
+                $connect,
+                "UPDATE user
+                    SET username = ?, email = ?, nomor = ?
+                    WHERE Id_User = ?"
+            );
+    
+            if ($update) {
+                mysqli_stmt_bind_param(
+                    $update,
+                    "sssi",
+                    $username,
+                    $email,
+                    $nomor,
+                    $id_user
+                );
+    
+                if (mysqli_stmt_execute($update)) {
+                    mysqli_stmt_close($update);
+                    return true;
+                }
+    
+                $errors["database"] =
+                    "Gagal memperbarui profil.";
+    
+                mysqli_stmt_close($update);
+            } else {
+                $errors["database"] =
+                    "Gagal menyiapkan pembaruan profil.";
+            }
+        }
+    
+        // Mengubah pesan error menjadi teks aman
+        // agar dapat ditampilkan dengan pemisah baris
+        $pesan_error = [];
+    
+        foreach ($errors as $pesan) {
+            $pesan_error[] = htmlspecialchars(
+                $pesan,
+                ENT_QUOTES,
+                "UTF-8"
+            );
+        }
+    
+        $error = implode("<br>", $pesan_error);
+    
+        return false;
     }
+    
 
-    $error = implode("<br>", array_map("htmlspecialchars", array_values($errors)));
-    return false;
-}
+
+    /* =====================================
+    PROSES UBAH PASSWORD CLIENT DAN EXPERT
+    ===================================== */
+    function prosesUbahPassword($connect, $id_user, &$error)
+    {
+        // Mengambil password baru dan konfirmasi
+        $password = $_POST["password"] ?? "";
+        $confirm_password = $_POST["confirm_password"] ?? "";
+    
+        $errors = [];
+    
+        // Melakukan validasi password
+        valPassword($errors, $password);
+    
+        // Memastikan konfirmasi password sesuai
+        valConfirmPassword(
+            $errors,
+            $password,
+            $confirm_password
+        );
+    
+        // Memperbarui password jika validasi berhasil
+        if (empty($errors)) {
+            $update = mysqli_prepare(
+                $connect,
+                "UPDATE user
+                    SET password = SHA2(?, 0)
+                    WHERE Id_User = ?"
+            );
+    
+            if ($update) {
+                mysqli_stmt_bind_param(
+                    $update,
+                    "si",
+                    $password,
+                    $id_user
+                );
+    
+                if (mysqli_stmt_execute($update)) {
+                    mysqli_stmt_close($update);
+                    return true;
+                }
+    
+                $errors["database"] =
+                    "Gagal mengubah password.";
+    
+                mysqli_stmt_close($update);
+            } else {
+                $errors["database"] =
+                    "Gagal menyiapkan perubahan password.";
+            }
+        }
+    
+        // Menyiapkan pesan error untuk ditampilkan
+        $pesan_error = [];
+    
+        foreach ($errors as $pesan) {
+            $pesan_error[] = htmlspecialchars(
+                $pesan,
+                ENT_QUOTES,
+                "UTF-8"
+            );
+        }
+    
+        $error = implode("<br>", $pesan_error);
+    
+        return false;
+    }
+    
 ?>
