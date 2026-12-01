@@ -40,7 +40,7 @@ $query_laporan = mysqli_query($connect, "
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RembugRakyat - Beranda</title>
-    <link rel="stylesheet" href="../css/beranda.css?v=4">
+    <link rel="stylesheet" href="../css/beranda.css?v=4s">
 </head>
 <body>
 
@@ -78,7 +78,7 @@ $query_laporan = mysqli_query($connect, "
                             <div class="atas-laporan">
                                 <div class="teks-laporan">
                                     <!-- menampilkan judul laporannya -->
-                                    <h3><?= htmlspecialchars($row["Judul_Topik"]); ?></h3>
+                                    <h2><?= htmlspecialchars($row["Judul_Topik"]); ?></h2>
                                     
                                     <!-- menampilkan info dari pelapor, kategori, dan kapan dibuat -->
                                     <span class="tanggal">
