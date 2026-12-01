@@ -1,14 +1,11 @@
 <?php
 // Panggil file validasi.php yang berisi koneksi database dan fungsi cek login
 require_once __DIR__ . "/../validasi.php";
-
 // Pastikan user sudah login dan punya role 'expert', lalu ambil datanya
 $user = wajibLogin($connect, "expert");
-
 // Simpan ID dan nama expert yang sedang login
 $id_expert   = (int) $user["Id_User"];
 $nama_expert = $user["Username"] ?? $user["username"] ?? "Expert";
-
 // Ambil daftar topik unik (DISTINCT) yang pernah ditanggapi oleh expert yang sedang login
 $stmt_topik = mysqli_prepare($connect, "
     SELECT DISTINCT 
@@ -60,16 +57,14 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
             <span>Keluar</span>
         </a>
     </aside>
-
     <!-- KONTEN UTAMA -->
     <main class="main-content">
         <section class="content">
             <!-- HEADER HALAMAN & TOMBOL NAVIGASI -->
             <div class="discussion-heading heading-bar">
-                <h2>Riwayat Tanggapan Saya</h2>
+                <h1>Riwayat Tanggapan Saya</h1>
                 <a href="diskusi.php" class="btn no-underline">Lihat Laporan Masuk</a>
             </div>
-
             <div class="topic-list">
                 <!-- Cek apakah expert sudah pernah menanggapi minimal 1 topik -->
                 <?php if ($query_topik && mysqli_num_rows($query_topik) > 0) : ?>
@@ -89,22 +84,20 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
                         mysqli_stmt_execute($stmt_respon);
                         $query_respon = mysqli_stmt_get_result($stmt_respon);
                         ?>
-
                         <!-- KARTU TOPIK RIWAYAT -->
                         <div class="topic-card">
                             <div class="topic-top">
                                 <span class="topic-category"><?= htmlspecialchars($topik['Nama_Kategori'] ?? 'Umum'); ?></span>
                                 <span class="topic-status sudah-ditanggapi">Sudah Ditanggapi</span>
                             </div>
-                            <h3><?= htmlspecialchars($topik['Judul_Topik']); ?></h3>
+                            <h2><?= htmlspecialchars($topik['Judul_Topik']); ?></h2>
                             <div class="topic-info">
                                 Pelapor: <strong><?= htmlspecialchars($topik['Nama_Pelapor'] ?? 'Masyarakat'); ?></strong> &middot; <?= date('d M Y H:i', strtotime($topik['Created_At'])); ?>
                             </div>
                             <p class="topic-content"><?= nl2br(htmlspecialchars($topik['Isi_Diskusi'])); ?></p>
-
                             <!-- AREA TANGGAPAN EXPERT -->
                             <div class="response-area">
-                                <h4>Tanggapan Anda</h4>
+                                <h3>Tanggapan Anda</h3>
                                 <!-- Looping setiap tanggapan yang pernah dikirim expert pada topik ini -->
                                 <?php while ($respon = mysqli_fetch_assoc($query_respon)) : ?>
                                     <div class="response-card">
@@ -122,7 +115,6 @@ $query_topik = mysqli_stmt_get_result($stmt_topik);
                             </div>
                         </div>
                     <?php endwhile; ?>
-
                 <!-- Jika expert belum pernah menanggapi laporan sama sekali -->
                 <?php else : ?>
                     <div class="topic-card empty-card">

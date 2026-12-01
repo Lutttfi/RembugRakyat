@@ -3,54 +3,44 @@
 session_start();
 // Hubungkan ke file koneksi database
 include '../database/koneksi.php';
-
 // Cek apakah user sudah login
 if (!isset($_SESSION['Id_User']) && !isset($_SESSION['id_user'])) {
     // Jika belum login, arahkan ke halaman masuk
     header("Location: ../auth/masuk.php");
     exit;
 }
-
 // Ambil ID user dari session
 $id_user = $_SESSION['Id_User'] ?? $_SESSION['id_user'];
-
 // Ambil data profil user yang sedang login dari database
 $query_user = mysqli_query($connect, "SELECT * FROM user WHERE Id_User = '$id_user'");
 $data_user  = mysqli_fetch_assoc($query_user);
-
 // Jika data user tidak ditemukan, hapus session dan kembalikan ke halaman login
 if (!$data_user) {
     session_destroy();
     header("Location: ../auth/masuk.php");
     exit;
 }
-
 // Pastikan hanya role 'client' yang bisa mengakses halaman ini
 $role = strtolower($data_user['Role'] ?? $data_user['role'] ?? '');
 if ($role !== 'client') {
     header("Location: ../expert/beranda.php");
     exit;
 }
-
 // Ambil username untuk ditampilkan
 $nama_tampil = $data_user['Username'] ?? $data_user['username'] ?? 'Pengguna';
-
 // Ambil pesan sukses atau error dari session (hasil proses sebelumnya)
 $pesan_sukses = $_SESSION['pesan_sukses'] ?? '';
 $errors       = $_SESSION['errors'] ?? [];
 // Hapus pesan dari session agar tidak muncul berulang saat di-refresh
 unset($_SESSION['pesan_sukses'], $_SESSION['errors']);
-
 // Ambil ID topik dari parameter URL (?edit=ID) jika user menekan tombol edit, ubah ke integer
 $edit_id = isset($_GET['edit']) ? (int)$_GET['edit'] : 0;
-
 // Siapkan array untuk menampung semua data kategori (dipakai di dropdown form edit)
 $daftar_kategori = [];
 $q_kat = mysqli_query($connect, "SELECT * FROM kategori ORDER BY Id_Kategori ASC");
 while ($k = mysqli_fetch_assoc($q_kat)) {
     $daftar_kategori[] = $k;
 }
-
 // Ambil semua topik milik user ini, gabungkan dengan tabel kategori dan user, urutkan dari yang terbaru
 $query_topik = mysqli_query($connect, "
     SELECT t.*, k.Nama_Kategori, u.Username 
@@ -95,7 +85,6 @@ $query_topik = mysqli_query($connect, "
             <span>Keluar</span>
         </a>
     </aside>
-
     <!-- MAIN CONTENT -->
     <main class="main-content">
         <section class="content">
@@ -105,20 +94,17 @@ $query_topik = mysqli_query($connect, "
                     <?= htmlspecialchars($pesan_sukses); ?>
                 </div>
             <?php endif; ?>
-
             <!-- Tampilkan alert merah jika ada error database -->
             <?php if (!empty($errors['database'])) : ?>
                 <div class="alert-error">
                     <?= htmlspecialchars($errors['database']); ?>
                 </div>
             <?php endif; ?>
-
             <!-- HEADER & TOMBOL BUAT TOPIK BARU -->
             <div class="discussion-heading heading-bar">
-                <h2>Riwayat Laporan & Diskusi Saya</h2>
+                <h1>Riwayat Laporan &amp; Diskusi Saya</h1>
                 <a href="diskusi.php" class="btn no-underline">+ Buat Topik Baru</a>
             </div>
-
             <div class="topic-list">
                 <!-- Cek apakah user memiliki riwayat topik -->
                 <?php if (mysqli_num_rows($query_topik) > 0) : ?>
@@ -140,7 +126,6 @@ $query_topik = mysqli_query($connect, "
                         // Cek status apakah sudah ditanggapi (ada respon atau statusnya 'Selesai')
                         $sudah_ditanggapi = ($jumlah_respon > 0) || (($topik['Status'] ?? '') === 'Selesai');
                         ?>
-
                         <!-- TOPIC CARD DINAMIS -->
                         <div class="topic-card">
                             <div class="topic-top">
@@ -158,14 +143,12 @@ $query_topik = mysqli_query($connect, "
                                     <?php endif; ?>
                                 </div>
                             </div>
-
                             <!-- Jika user sedang mengedit topik ini dan statusnya belum ditanggapi, tampilkan form edit -->
                             <?php if ($edit_id == $id_topik && !$sudah_ditanggapi) : ?>
                                 <!-- FORM EDIT LAPORAN CLIENT (Arahkan ke ../validasi.php) -->
                                 <form action="../validasi.php" method="POST" class="edit-form">
                                     <!-- Input tersembunyi untuk mengirim ID topik yang diedit -->
-                                    <input type="hidden" name="id_topik" value="<?= $id_topik; ?>">
-                                    
+                                    <input type="hidden" name="id_topik" value="<?= $id_topik; ?>">  
                                     <!-- Input Edit Judul -->
                                     <div class="field-group">
                                         <label class="field-label">Judul Laporan / Topik</label>
@@ -176,7 +159,6 @@ $query_topik = mysqli_query($connect, "
                                             </small>
                                         <?php endif; ?>
                                     </div>
-
                                     <!-- Input Edit Kategori -->
                                     <div class="field-group">
                                         <label class="field-label">Kategori</label>
@@ -194,7 +176,6 @@ $query_topik = mysqli_query($connect, "
                                             </small>
                                         <?php endif; ?>
                                     </div>
-
                                     <!-- Input Edit Isi Laporan -->
                                     <div class="field-group">
                                         <label class="field-label">Isi Laporan / Diskusi</label>
@@ -205,27 +186,24 @@ $query_topik = mysqli_query($connect, "
                                             </small>
                                         <?php endif; ?>
                                     </div>
-
                                     <!-- Tombol Simpan & Batal -->
                                     <div class="row-gap-10">
                                         <button type="submit" name="update_topik" class="btn">Simpan Perubahan</button>
                                         <a href="riwayat.php" class="btn btn-outline-cancel no-underline">Batal</a>
                                     </div>
                                 </form>
-
                             <!-- Jika tidak sedang mode edit, tampilkan detail topik seperti biasa -->
                             <?php else : ?>
-                                <h3><?= htmlspecialchars($topik['Judul_Topik']); ?></h3>
+                                <h2><?= htmlspecialchars($topik['Judul_Topik']); ?></h2>
                                 <div class="topic-info">
                                     Oleh <strong><?= htmlspecialchars($topik['Username'] ?? 'Saya'); ?></strong> · <?= date('d M Y H:i', strtotime($topik['Created_At'])); ?>
                                 </div>
                                 <!-- nl2br mengubah baris baru menjadi tag <br> agar rapi -->
                                 <p class="topic-content"><?= nl2br(htmlspecialchars($topik['Isi_Diskusi'])); ?></p>
                             <?php endif; ?>
-
                             <!-- AREA TANGGAPAN EXPERT -->
                             <div class="response-area">
-                                <h4>Tanggapan Expert</h4>
+                                <h3>Tanggapan Expert</h3>
                                 <!-- Jika sudah ada tanggapan yang masuk -->
                                 <?php if ($jumlah_respon > 0) : ?>
                                     <!-- Looping semua tanggapan dari Expert -->
@@ -253,7 +231,6 @@ $query_topik = mysqli_query($connect, "
                             </div>
                         </div>
                     <?php endwhile; ?>
-
                 <!-- Jika user belum pernah membuat topik sama sekali -->
                 <?php else : ?>
                     <div class="topic-card empty-card">
