@@ -67,7 +67,7 @@ $berhasil_password = ($_GET["berhasil"] ?? "") === "password";
             <!-- Kartu informasi akun pengguna. -->
             <div class="profile-card">
                 <div class="profile-avatar"><?= strtoupper(substr(htmlspecialchars($user["username"], ENT_QUOTES, "UTF-8"), 0, 1)); ?></div>
-                <h3><?= htmlspecialchars($user["username"], ENT_QUOTES, "UTF-8"); ?></h3>
+                <h2><?= htmlspecialchars($user["username"], ENT_QUOTES, "UTF-8"); ?></h2>
                 <span class="role"><?= htmlspecialchars(ucfirst($user["role"]), ENT_QUOTES, "UTF-8"); ?></span>
 
                 <!-- Notifikasi hasil edit profil atau password. -->
